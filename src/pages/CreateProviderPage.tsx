@@ -16,6 +16,7 @@ import { useAuth } from '../auth/AuthProvider';
 import { apiFetch } from '../config/api';
 import { taskMetrics } from '../utils/taskMetrics';
 import { animateProgress } from '../utils/progressAnimation';
+import { describeProviderSetupFailure } from '../utils/providerSetupErrors';
 
 export function CreateProviderPage() {
   const auth = useAuth();
@@ -214,14 +215,14 @@ export function CreateProviderPage() {
         }),
       }, { auth: true });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       // Record task completion time
       const elapsedMs = Date.now() - startTime;
       taskMetrics.recordTask('create-provider', elapsedMs);
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to setup provider');
+        throw new Error(describeProviderSetupFailure(response.status, data, auth.user()?.email));
       }
 
       if (data.success) {

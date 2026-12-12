@@ -35,7 +35,7 @@ export async function getAvailableSlots(
       params.set('username', provider);
     }
 
-    const response = await apiFetch(`/availability?${params}`);
+    const response = await apiFetch(`/availability?${params}`, undefined, { auth: true });
     
     if (!response.ok) {
       const errorText = await response.text();

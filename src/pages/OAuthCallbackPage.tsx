@@ -17,7 +17,7 @@ export function OAuthCallbackPage() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ tokenKey }),
-    });
+    }, { auth: true });
     const tokenData = await tokenResponse.json();
 
     if (!tokenData.success || !tokenData.refreshToken) {
@@ -98,7 +98,7 @@ export function OAuthCallbackPage() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ code, state }),
-      });
+      }, { auth: true });
 
       console.log('📥 Exchange response status:', response.status, response.statusText);
 

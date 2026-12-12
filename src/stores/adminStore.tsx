@@ -70,7 +70,7 @@ async function fetchAdminData(username: string): Promise<AdminData | null> {
     };
     
     try {
-      const providerResponse = await apiFetch(`/api/provider?username=${username}`);
+      const providerResponse = await apiFetch(`/api/provider?username=${username}`, undefined, { auth: true });
       if (providerResponse.ok) {
         const providerData = await providerResponse.json();
         if (providerData.success) {
@@ -98,7 +98,7 @@ async function fetchAdminData(username: string): Promise<AdminData | null> {
     // Fetch services
     let services: AdminService[] = [];
     try {
-      const servicesResponse = await apiFetch(`/services?username=${username}`);
+      const servicesResponse = await apiFetch(`/services?username=${username}`, undefined, { auth: true });
       if (servicesResponse.ok) {
         const servicesData = await servicesResponse.json();
         services = transformServicesToAdmin(servicesData.data || servicesData || []);

@@ -35,10 +35,12 @@ export function ProviderReauthPage() {
 
     try {
       // Call the backend OAuth setup endpoint to get the auth URL
+      const idToken = await getIdTokenRaw();
       const response = await fetch('/api/oauth/setup', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
         },
       });
 
@@ -137,10 +139,12 @@ export function ProviderReauthPage() {
     setError(null);
 
     try {
+      const idToken = await getIdTokenRaw();
       const response = await fetch('/api/oauth/exchange', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
         },
         body: JSON.stringify({
           code: authCode(),

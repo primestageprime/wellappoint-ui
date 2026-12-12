@@ -60,7 +60,7 @@ export function BookingPage() {
       setLoading(true);
       setError(null);
       
-      const response = await apiFetch('/services');
+      const response = await apiFetch('/services', undefined, { auth: true });
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -172,7 +172,7 @@ export function BookingPage() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(requestBody)
-      });
+      }, { auth: true });
 
       if (!response.ok) {
         const errorData = await response.json();

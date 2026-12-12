@@ -13,7 +13,7 @@ const ServicesContext = createContext<ServicesContextValue>();
 async function fetchServices(username: string): Promise<BookingService[]> {
   const startTime = Date.now();
   try {
-    const response = await apiFetch(`/services?username=${username}`);
+    const response = await apiFetch(`/services?username=${username}`, undefined, { auth: true });
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }

@@ -103,7 +103,7 @@ export function HeadshotPicker(props: HeadshotPickerProps) {
       const response = await apiFetch('/api/oauth/setup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-      });
+      }, { auth: true });
       const data = await response.json();
       if (data.success && data.authUrl) {
         window.location.href = data.authUrl;

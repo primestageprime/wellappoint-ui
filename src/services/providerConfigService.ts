@@ -12,7 +12,7 @@ export async function fetchProviderConfig(
   username: string,
 ): Promise<ProviderConfig | null> {
   const response = await apiFetch(
-    `/api/provider?username=${encodeURIComponent(username)}`,
+    `/api/provider?username=${encodeURIComponent(username)}`, undefined, { auth: true },
   );
 
   // 404 means provider genuinely doesn't exist

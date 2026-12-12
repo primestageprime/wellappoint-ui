@@ -10,6 +10,7 @@ import {
   LogoutButton
 } from '../components/visual';
 import { useAuth } from '../auth/AuthProvider';
+import { getIdTokenRaw } from '../auth/authUtils';
 
 export function OAuthSetupPage() {
   const auth = useAuth();
@@ -25,10 +26,12 @@ export function OAuthSetupPage() {
 
     try {
       // Call the backend OAuth setup endpoint to get the auth URL
+      const idToken = await getIdTokenRaw();
       const response = await fetch('/api/oauth/setup', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}),
         },
       });
 

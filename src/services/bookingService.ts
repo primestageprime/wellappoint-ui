@@ -30,7 +30,7 @@ export async function createAppointment(bookingData: BookingRequest): Promise<Bo
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(bookingData),
-    });
+    }, { auth: true });
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));

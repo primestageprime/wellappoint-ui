@@ -10,7 +10,7 @@ export function LandingPage() {
   const [providerData] = createResource(
     () => auth.user()?.email,
     async (email) => {
-      const response = await apiFetch(`/api/provider/me?email=${encodeURIComponent(email)}`);
+      const response = await apiFetch(`/api/provider/me?email=${encodeURIComponent(email)}`, undefined, { auth: true });
       if (!response.ok) {
         throw new Error(`Provider lookup failed with status ${response.status}`);
       }

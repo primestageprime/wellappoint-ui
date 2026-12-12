@@ -12,7 +12,7 @@ export class ProviderNotFoundError extends Error {
 export async function getProviderDetails(username: string): Promise<Provider | null> {
   const startTime = Date.now();
   try {
-    const response = await apiFetch(`/api/provider?username=${encodeURIComponent(username)}`);
+    const response = await apiFetch(`/api/provider?username=${encodeURIComponent(username)}`, undefined, { auth: true });
 
     if (!response.ok) {
       const data = await response.json();
@@ -94,7 +94,7 @@ export async function deleteProviderAccount(username: string): Promise<void> {
  * Get the provider's Google profile picture URL
  */
 export async function getGoogleProfilePicture(username: string): Promise<string | null> {
-  const response = await apiFetch(`/api/provider/profile-picture?username=${encodeURIComponent(username)}`);
+  const response = await apiFetch(`/api/provider/profile-picture?username=${encodeURIComponent(username)}`, undefined, { auth: true });
 
   if (!response.ok) {
     return null;

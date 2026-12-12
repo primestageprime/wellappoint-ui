@@ -30,7 +30,7 @@ interface ProvidersListResponse {
 async function fetchProviders(): Promise<Provider[]> {
   const startTime = Date.now();
   try {
-    const response = await apiFetch('/api/providers/list');
+    const response = await apiFetch('/api/providers/list', undefined, { auth: true });
     if (response.ok) {
       const data: ProvidersListResponse = await response.json();
 

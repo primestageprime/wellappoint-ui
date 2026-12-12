@@ -14,7 +14,7 @@ export function useServices(username: () => string, onServiceSelect?: (serviceNa
       setLoading(true);
       setError(null);
       
-      const response = await apiFetch(`/services?username=${username()}`);
+      const response = await apiFetch(`/services?username=${username()}`, undefined, { auth: true });
       console.log('🔍 Services response status:', response.status);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);

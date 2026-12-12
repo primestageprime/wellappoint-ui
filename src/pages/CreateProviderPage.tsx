@@ -85,7 +85,7 @@ export function CreateProviderPage() {
     if (!user?.email || guardChecked()) return;
     setGuardChecked(true);
     try {
-      const meResponse = await apiFetch(`/api/provider/me?email=${encodeURIComponent(user.email)}`);
+      const meResponse = await apiFetch(`/api/provider/me?email=${encodeURIComponent(user.email)}`, undefined, { auth: true });
       if (meResponse.ok) {
         const meData = await meResponse.json();
         if (meData.exists) {
@@ -124,7 +124,7 @@ export function CreateProviderPage() {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({ tokenKey }),
-        });
+        }, { auth: true });
 
         const data = await response.json();
 
@@ -156,7 +156,7 @@ export function CreateProviderPage() {
         headers: {
           'Content-Type': 'application/json',
         },
-      });
+      }, { auth: true });
 
       const data = await response.json();
 

@@ -10,6 +10,7 @@ import {
   H3,
   Spinner,
 } from '../components/visual';
+import { BillingCard } from '../components/BillingCard';
 import { revokeProviderAccess, exportProviderData, deleteProviderAccount } from '../services/providerService';
 
 export function ProviderSettingsPage() {
@@ -149,6 +150,8 @@ export function ProviderSettingsPage() {
             {successMessage()}
           </div>
         </Show>
+
+        <BillingCard />
 
         {/* Permissions Section */}
         <Card class="mb-6">

@@ -29,6 +29,7 @@ async function post(path: string, body?: unknown): Promise<string> {
   return data.url;
 }
 
+/** null when billing is not offered: not configured on the server (503), or not for this user. */
 export async function getBillingStatus(): Promise<BillingStatus | null> {
   const response = await apiFetch('/api/billing/status', undefined, { auth: true });
   if (!response.ok) return null;

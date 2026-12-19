@@ -12,6 +12,7 @@ import {
   PageFrame,
   ServiceAdminCard,
 } from "../components/visual";
+import { adminActionPills } from "../utils/adminActionPills";
 import { useAdmin } from "../stores/adminStore";
 import {
   deleteProviderAccount,
@@ -40,12 +41,7 @@ export function AdminPage() {
     refetch();
   });
 
-  const actionPills = () => [
-    { label: "Client Page", href: `/${params.username}`, primary: true },
-    { label: "Print QR", href: `/admin/${params.username}/print-qr` },
-    { label: "Book for Client", href: `/admin/${params.username}/book` },
-    { label: "Headshot", href: `/admin/${params.username}/headshot` },
-  ];
+  const actionPills = () => adminActionPills(params.username);
 
   const openDeleteDialog = () => {
     setConfirmationText("");

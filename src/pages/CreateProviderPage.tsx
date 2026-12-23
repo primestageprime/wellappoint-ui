@@ -277,7 +277,7 @@ export function CreateProviderPage() {
                 {/* Calendar preview */}
                 <div class="rounded-lg overflow-hidden border border-border">
                   <img
-                    src="/app/calendar-preview.svg"
+                    src="/calendar-preview.svg"
                     alt="WellAppoint calendar showing available time blocks"
                     class="w-full h-auto"
                   />
@@ -289,7 +289,7 @@ export function CreateProviderPage() {
                 {/* Spreadsheet preview */}
                 <div class="rounded-lg overflow-hidden border border-border">
                   <img
-                    src="/app/spreadsheet-preview.svg"
+                    src="/spreadsheet-preview.svg"
                     alt="Admin spreadsheet for configuring services"
                     class="w-full h-auto"
                   />

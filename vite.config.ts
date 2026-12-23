@@ -26,6 +26,8 @@ export default defineConfig({
     }
   },
   build: {
-    target: 'esnext'
+    target: 'esnext',
+    // On wellappoint.com only /app reaches this site; "/" is the marketing site.
+    assetsDir: 'app/assets'
   }
 });

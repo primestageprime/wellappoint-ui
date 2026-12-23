@@ -5,13 +5,13 @@ export function Footer() {
         <span class="text-[#8B6914]/60">© {new Date().getFullYear()} PrimeStage</span>
         <div class="flex gap-4">
           <a 
-            href="/privacy"
+            href="/app/privacy"
             class="hover:text-[#8B6914] transition-colors"
           >
             Privacy Policy
           </a>
           <a 
-            href="/terms"
+            href="/app/terms"
             class="hover:text-[#8B6914] transition-colors"
           >
             Terms & Conditions

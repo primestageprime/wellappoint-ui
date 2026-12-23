@@ -2,6 +2,7 @@ import { createSignal, onMount } from 'solid-js';
 import { useNavigate, useSearchParams } from '@solidjs/router';
 import { PageFrame, Content } from '../components/visual';
 import { apiFetch } from '../config/api';
+import { toAppAddress } from '../utils/appAddress';
 
 export function OAuthCallbackPage() {
   const navigate = useNavigate();
@@ -42,7 +43,8 @@ export function OAuthCallbackPage() {
     setStatus('success');
     sessionStorage.setItem('reauth_success', 'true');
     setTimeout(() => {
-      navigate(returnUrl || `/admin/${username}/headshot`);
+      // The saved return address already carries /app, so don't let the router add it again.
+      navigate(toAppAddress(returnUrl || `/admin/${username}/headshot`), { resolve: false });
     }, 1500);
   };
 

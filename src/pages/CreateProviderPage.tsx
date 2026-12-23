@@ -316,7 +316,7 @@ export function CreateProviderPage() {
                   placeholder="yourname-2025-12-19"
                   value={username}
                   onInput={setUsername}
-                  helpText="URL-safe username for your booking page (example: wellappoint.com/yourname)"
+                  helpText="URL-safe username for your booking page (example: wellappoint.com/app/yourname)"
                 />
 
                 <FormField

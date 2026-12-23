@@ -208,7 +208,7 @@ export function ProviderSettingsPage() {
           <SectionHeading>Legal & Privacy</SectionHeading>
           <div class="space-y-2">
             <div>
-              <a href="/privacy" class="text-primary underline text-sm">
+              <a href="/app/privacy" class="text-primary underline text-sm">
                 Privacy Policy
               </a>
               <p class="text-xs text-muted-foreground">
@@ -216,7 +216,7 @@ export function ProviderSettingsPage() {
               </p>
             </div>
             <div>
-              <a href="/terms" class="text-primary underline text-sm">
+              <a href="/app/terms" class="text-primary underline text-sm">
                 Terms of Service
               </a>
               <p class="text-xs text-muted-foreground">

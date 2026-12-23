@@ -8,6 +8,7 @@ import {
 import { Auth0Client } from "@auth0/auth0-spa-js";
 import { setAuth0Client } from "./authUtils";
 import { type UserProfile, type AuthContextType } from '../types/global';
+import { APP_BASE, toAppAddress } from '../utils/appAddress';
 import { type AuthProviderProps } from '../types/components';
 
 declare global {
@@ -63,7 +64,7 @@ export function AuthProvider(props: AuthProviderProps) {
       setAuth0Client(auth0);
 
       // Handle the redirect callback (but skip if it's the Google OAuth callback)
-      const isGoogleOAuthCallback = window.location.pathname === '/admin/oauth-callback';
+      const isGoogleOAuthCallback = window.location.pathname === `${APP_BASE}/admin/oauth-callback`;
       if (window.location.search.includes("code=") && !isGoogleOAuthCallback) {
         try {
           await auth0.handleRedirectCallback();
@@ -77,11 +78,11 @@ export function AuthProvider(props: AuthProviderProps) {
           
           // Check for intended URL and redirect
           const intendedUrl = sessionStorage.getItem('intendedUrl');
-          if (intendedUrl && intendedUrl !== '/') {
+          if (intendedUrl) {
             sessionStorage.removeItem('intendedUrl');
-            window.history.replaceState({}, document.title, intendedUrl);
+            window.history.replaceState({}, document.title, toAppAddress(intendedUrl));
           } else {
-            window.history.replaceState({}, document.title, "/");
+            window.history.replaceState({}, document.title, APP_BASE);
           }
         } catch (e) {
           setError(

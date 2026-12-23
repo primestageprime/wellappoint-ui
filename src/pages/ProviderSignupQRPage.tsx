@@ -1,9 +1,10 @@
+import { APP_BASE } from '../utils/appAddress';
 import { PageFrame, Content, QRCode } from '../components/visual';
 
 export function ProviderSignupQRPage() {
   const getSignupLink = () => {
     const baseUrl = import.meta.env.VITE_APP_URL || window.location.origin;
-    return `${baseUrl}/admin/create-provider`;
+    return `${baseUrl}${APP_BASE}/admin/create-provider`;
   };
 
   return (

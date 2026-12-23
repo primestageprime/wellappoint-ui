@@ -65,9 +65,9 @@ export function LoginPage(props: LoginPageProps) {
             <div class="text-center">
               <p class="text-xs text-muted-foreground">
                 By continuing, you agree to our{' '}
-                <a href="/terms" class="text-[#8B6914] hover:underline">Terms of Service</a>
+                <a href="/app/terms" class="text-[#8B6914] hover:underline">Terms of Service</a>
                 {' '}and{' '}
-                <a href="/privacy" class="text-[#8B6914] hover:underline">Privacy Policy</a>
+                <a href="/app/privacy" class="text-[#8B6914] hover:underline">Privacy Policy</a>
               </p>
             </div>
           </div>

@@ -6,6 +6,7 @@ import { BookingProvider } from './stores/bookingStore';
 import { ServicesProvider } from './stores/servicesStore';
 import { CalendarProvider } from './stores/calendarStore';
 import { AdminProvider } from './stores/adminStore';
+import { APP_BASE } from './utils/appAddress';
 import { Footer } from './components/visual/base/Footer';
 import { LoginPage } from './pages/LoginPage';
 import { BookingPage } from './pages/BookingPage';
@@ -94,7 +95,7 @@ function App() {
     <BookingProvider>
       <div class="min-h-screen flex flex-col">
         <div class="flex-1">
-          <Router root={RouteErrorLayout}>
+          <Router base={APP_BASE} root={RouteErrorLayout}>
             {/* Public pages - always accessible without authentication */}
             <Route path="/privacy" component={PrivacyPolicyPage} />
             <Route path="/terms" component={TermsPage} />

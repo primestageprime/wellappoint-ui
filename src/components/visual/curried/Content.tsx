@@ -14,7 +14,7 @@ export function Content(props: ContentProps) {
       <div class="relative">
         {/* Centered logo and title */}
         <CenteredContent>
-          <a href="/" class="flex flex-col items-center no-underline">
+          <a href="/app" class="flex flex-col items-center no-underline">
             {/* Well Logo */}
             <WellAppointLogo className="text-primary" size={48} />
             {/* Company Name */}

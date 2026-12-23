@@ -1,3 +1,4 @@
+import { APP_BASE } from '../utils/appAddress';
 // src/pages/PrintQRPage.tsx
 import { Show, createSignal, createResource } from "solid-js";
 import { useParams } from "@solidjs/router";
@@ -64,7 +65,7 @@ export function PrintQRPage() {
 
   const getScheduleLink = () => {
     const baseUrl = import.meta.env.VITE_APP_URL || window.location.origin;
-    return `${baseUrl}/${params.username}`;
+    return `${baseUrl}${APP_BASE}/${params.username}`;
   };
 
   const handlePrint = (format: "card" | "poster") => {

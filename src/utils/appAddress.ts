@@ -9,3 +9,14 @@ export function toAppAddress(pathname: string): string {
   if (pathname === APP_BASE || pathname.startsWith(`${APP_BASE}/`)) return pathname;
   return pathname === '/' ? APP_BASE : `${APP_BASE}${pathname}`;
 }
+
+/**
+ * Whether this arrival gets the marketing page: the front page, signed out, and
+ * not on the way back from the sign-in screen (which returns to "/").
+ */
+export function showsMarketing(pathname: string, search: string, storageKeys: string[]): boolean {
+  if (pathname !== '/') return false;
+  const query = new URLSearchParams(search);
+  if (query.has('state') && (query.has('code') || query.has('error'))) return false;
+  return !storageKeys.some((key) => key.startsWith('@@auth0spajs@@'));
+}

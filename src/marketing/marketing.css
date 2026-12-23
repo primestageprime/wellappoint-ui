@@ -1,0 +1,26 @@
+/* Everything is scoped to .marketing so none of it reaches the app's pages.
+   Colours come from the variables in index.css. */
+.marketing { line-height: 1.6; }
+.marketing img { max-width: 100%; display: inline-block; }
+.marketing .wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
+.marketing .wrap.bar { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; padding-bottom: 1rem; }
+.marketing .brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.25rem; color: var(--foreground); text-decoration: none; }
+.marketing .link { color: var(--primary); }
+.marketing .hero { text-align: center; padding: 2.5rem 0 3rem; }
+.marketing h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin: 1rem 0; }
+.marketing h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+.marketing h3 { font-size: 1.17rem; }
+.marketing .lead { font-size: 1.2rem; color: var(--muted-foreground); max-width: 34rem; margin: 0 auto 2rem; }
+.marketing .button { display: inline-block; background: var(--primary); color: var(--background); padding: 0.8rem 1.6rem; border-radius: 0.75rem; font-weight: 600; text-decoration: none; }
+.marketing .button:hover { background: #6d5410; }
+.marketing .button.small { padding: 0.45rem 1.1rem; }
+.marketing .price { text-align: center; }
+.marketing .price p { font-size: 1.2rem; margin-bottom: 1.25rem; }
+.marketing .paper { background: #fefefe; border: 1px solid rgba(139, 105, 20, 0.1); border-radius: 1rem; padding: 2rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); margin-bottom: 1.5rem; }
+.marketing ol { list-style: decimal; padding-left: 1.25rem; }
+.marketing li { margin-bottom: 0.6rem; }
+.marketing .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+.marketing .cards .paper { margin-bottom: 0; }
+@media (max-width: 30rem) { .marketing .cards { grid-template-columns: 1fr; } .marketing .paper { padding: 1.25rem; } }
+.marketing footer.wrap { text-align: center; color: var(--muted-foreground); padding-top: 2rem; padding-bottom: 3rem; }
+.marketing .closing { padding: 1.5rem 0 0; }

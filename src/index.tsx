@@ -2,14 +2,8 @@ import { render } from 'solid-js/web';
 import App from './App';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import './index.css';
-import { toAppAddress } from './utils/appAddress';
-
-// Before anything reads the address: old links arrive without /app.
-window.history.replaceState(
-  window.history.state,
-  '',
-  toAppAddress(window.location.pathname) + window.location.search + window.location.hash,
-);
+import { showsMarketing, toAppAddress } from './utils/appAddress';
+import { MarketingPage } from './marketing/MarketingPage';
 
 const root = document.getElementById('root');
 
@@ -19,10 +13,21 @@ if (import.meta.env.DEV && !(root instanceof HTMLElement)) {
   );
 }
 
+const marketing = showsMarketing(window.location.pathname, window.location.search, Object.keys(localStorage));
+
+// Before anything in the app reads the address: old links arrive without /app.
+if (!marketing) {
+  window.history.replaceState(
+    window.history.state,
+    '',
+    toAppAddress(window.location.pathname) + window.location.search + window.location.hash,
+  );
+}
+
 render(
   () => (
     <AppErrorBoundary>
-      <App />
+      {marketing ? <MarketingPage /> : <App />}
     </AppErrorBoundary>
   ),
   root!,

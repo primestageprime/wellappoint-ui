@@ -7,3 +7,8 @@ allowBuilds:
 onlyBuiltDependencies:
   - esbuild
   - '@tailwindcss/oxide'
+
+# A new release is taken only after 7 days (in minutes; pnpm 10.16+); our own packages are exempt.
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - "@primestageprime/*"

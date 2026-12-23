@@ -6,7 +6,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 13 * * 1"
+    # Hours before the weekly summary (Monday 06:00 Pacific), winter or summer.
+    - cron: "17 8 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -39,6 +40,8 @@ jobs:
           from datetime import datetime, timezone
 
           SHOWN = 200
+          # Worst first: GitHub keeps only the first few annotations of each kind.
+          RANK = {"CRITICAL": 0, "ERROR": 1, "HIGH": 1, "WARNING": 2, "MEDIUM": 2}
 
 
           def semgrep(path):
@@ -98,7 +101,7 @@ jobs:
                   out.append(f"{errors} scanner or build error(s).")
               if private and findings:
                   out += ["", "| Severity | Rule | Where |", "|---|---|---|"]
-                  ordered = sorted(findings, key=lambda f: (f["severity"], f["rule"], f["path"], f["line"]))
+                  ordered = sorted(findings, key=lambda f: (RANK.get(f["severity"], 3), f["rule"], f["path"], f["line"]))
                   out += [f"| {f['severity']} | {f['rule']} | {f['path']}:{f['line']} |" for f in ordered[:SHOWN]]
                   if len(ordered) > SHOWN:
                       out.append(f"\n{len(ordered) - SHOWN} more in the scan-{tool} artifact.")

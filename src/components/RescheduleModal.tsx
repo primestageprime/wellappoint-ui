@@ -1,9 +1,10 @@
 import { createResource, createSignal, For, Show } from 'solid-js';
 import {
+  getRescheduleSlots,
   type ProviderAppointment,
   rescheduleAppointment,
 } from '../services/appointmentService';
-import { type AvailableSlot, getAvailableSlots } from '../services/availabilityService';
+import type { AvailableSlot } from '../types/global';
 import { formatStartForBackend } from '../utils/pacificTime';
 
 interface RescheduleModalProps {
@@ -48,14 +49,9 @@ export function RescheduleModal(props: RescheduleModalProps) {
   const [submitting, setSubmitting] = createSignal(false);
   const [error, setError] = createSignal<string | null>(null);
 
-  const [slots] = createResource(async () => {
-    return await getAvailableSlots(
-      props.appointment.service,
-      props.appointment.duration,
-      props.appointment.clientEmail,
-      props.username,
-    );
-  });
+  const [slots] = createResource(() =>
+    getRescheduleSlots(props.username, props.appointment.appointmentId)
+  );
 
   const confirm = async () => {
     const slot = selected();

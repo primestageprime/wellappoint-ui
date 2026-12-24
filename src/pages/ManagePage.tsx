@@ -2,11 +2,12 @@ import { createResource, createSignal, For, Show } from 'solid-js';
 import { useParams } from '@solidjs/router';
 import {
   cancelViaToken,
+  getSlotsViaToken,
   type ManageDetails,
   resolveManage,
   rescheduleViaToken,
 } from '../services/manageService';
-import { type AvailableSlot, getAvailableSlots } from '../services/availabilityService';
+import type { AvailableSlot } from '../types/global';
 import { formatStartForBackend } from '../utils/pacificTime';
 
 const PT = 'America/Los_Angeles';
@@ -59,9 +60,8 @@ export function ManagePage() {
   };
 
   const [slots] = createResource(
-    () => (view() === 'reschedule' ? details() : null),
-    async (d: ManageDetails) =>
-      await getAvailableSlots(d.service, d.durationMinutes, d.clientEmail, d.username),
+    () => (view() === 'reschedule' ? token() : null),
+    getSlotsViaToken,
   );
 
   const doCancel = async () => {

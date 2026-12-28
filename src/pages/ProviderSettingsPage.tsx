@@ -1,4 +1,4 @@
-import { createSignal, Show, onMount } from 'solid-js';
+import { createResource, createSignal, Show, onMount } from 'solid-js';
 import { useNavigate, useParams } from '@solidjs/router';
 import { useAuth } from '../auth/AuthProvider';
 import {
@@ -11,6 +11,8 @@ import {
   Spinner,
 } from '../components/visual';
 import { BillingCard } from '../components/BillingCard';
+import { AccountBanner } from '../components/AccountGate';
+import { getAccount } from '../services/accountService';
 import { revokeProviderAccess, exportProviderData, deleteProviderAccount } from '../services/providerService';
 
 export function ProviderSettingsPage() {
@@ -18,6 +20,7 @@ export function ProviderSettingsPage() {
   const navigate = useNavigate();
   const params = useParams();
   const username = () => params.username as string;
+  const [account] = createResource(username, getAccount);
 
   const [isLoading, setIsLoading] = createSignal(false);
   const [errorMessage, setErrorMessage] = createSignal<string | null>(null);
@@ -151,7 +154,21 @@ export function ProviderSettingsPage() {
           </div>
         </Show>
 
+        <AccountBanner />
         <BillingCard />
+
+        {/* Shown once billing is switched on: the only way a referral is attributed */}
+        <Show when={account()?.status}>
+          <Card class="mb-6">
+            <SectionHeading>Refer a provider</SectionHeading>
+            <p class="text-sm text-muted-foreground mb-2">
+              You get one month of credit when someone who signs up with this link first pays.
+            </p>
+            <p class="text-sm break-all">
+              {`${window.location.origin}/app/admin/create-provider?ref=${username()}`}
+            </p>
+          </Card>
+        </Show>
 
         {/* Permissions Section */}
         <Card class="mb-6">

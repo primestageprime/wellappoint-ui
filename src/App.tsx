@@ -7,6 +7,7 @@ import { ServicesProvider } from './stores/servicesStore';
 import { CalendarProvider } from './stores/calendarStore';
 import { AdminProvider } from './stores/adminStore';
 import { APP_BASE } from './utils/appAddress';
+import { AdminAccountGate, BookingAccountGate } from './components/AccountGate';
 import { Footer } from './components/visual/base/Footer';
 import { LoginPage } from './pages/LoginPage';
 import { BookingPage } from './pages/BookingPage';
@@ -60,31 +61,45 @@ function RouteErrorLayout(props: RouteSectionProps) {
 // Wrapper component for provider-specific booking page
 function ProviderBookingPageWrapper() {
   return (
-    <ServicesProvider>
-      <CalendarProvider>
-        <ProviderBookingPage />
-      </CalendarProvider>
-    </ServicesProvider>
+    <BookingAccountGate>
+      <ServicesProvider>
+        <CalendarProvider>
+          <ProviderBookingPage />
+        </CalendarProvider>
+      </ServicesProvider>
+    </BookingAccountGate>
   );
 }
 
 // Wrapper for provider booking-for-client page with stores
 function ProviderBookingForClientWrapper() {
   return (
-    <ServicesProvider>
-      <CalendarProvider>
-        <ProviderBookingForClientPage />
-      </CalendarProvider>
-    </ServicesProvider>
+    <AdminAccountGate>
+      <ServicesProvider>
+        <CalendarProvider>
+          <ProviderBookingForClientPage />
+        </CalendarProvider>
+      </ServicesProvider>
+    </AdminAccountGate>
+  );
+}
+
+function ClientLandingWrapper() {
+  return (
+    <BookingAccountGate>
+      <ClientLandingPage />
+    </BookingAccountGate>
   );
 }
 
 // Wrapper component for admin page with data provider
 function AdminPageWrapper() {
   return (
-    <AdminProvider>
-      <AdminPage />
-    </AdminProvider>
+    <AdminAccountGate>
+      <AdminProvider>
+        <AdminPage />
+      </AdminProvider>
+    </AdminAccountGate>
   );
 }
 
@@ -106,7 +121,7 @@ function App() {
               <Route path="/" component={LandingPage} />
               
               {/* Client-facing landing page */}
-              <Route path="/:username" component={ClientLandingPage} />
+              <Route path="/:username" component={ClientLandingWrapper} />
 
               {/* Booking flow (moved from /:username) */}
               <Route path="/:username/book" component={ProviderBookingPageWrapper} />

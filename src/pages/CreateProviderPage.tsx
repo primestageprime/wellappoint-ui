@@ -14,6 +14,7 @@ import {
 } from '../components/visual';
 import { useAuth } from '../auth/AuthProvider';
 import { apiFetch } from '../config/api';
+import { rememberedReferrer } from '../services/accountService';
 import { taskMetrics } from '../utils/taskMetrics';
 import { animateProgress } from '../utils/progressAnimation';
 import { describeProviderSetupFailure } from '../utils/providerSetupErrors';
@@ -212,6 +213,7 @@ export function CreateProviderPage() {
           phone: phone(),
           location: location(),
           refreshToken: refreshToken(),
+          referredBy: rememberedReferrer(),
         }),
       }, { auth: true });
 

@@ -4,6 +4,7 @@ import { AppErrorBoundary } from './components/AppErrorBoundary';
 import './index.css';
 import { showsMarketing, toAppAddress } from './utils/appAddress';
 import { MarketingPage } from './marketing/MarketingPage';
+import { rememberReferrer } from './services/accountService';
 
 const root = document.getElementById('root');
 
@@ -14,6 +15,9 @@ if (import.meta.env.DEV && !(root instanceof HTMLElement)) {
 }
 
 const marketing = showsMarketing(window.location.pathname, window.location.search, Object.keys(localStorage));
+
+// A referral link's ?ref= must survive the sign-in redirects that follow.
+rememberReferrer(window.location.search);
 
 // Before anything in the app reads the address: old links arrive without /app.
 if (!marketing) {

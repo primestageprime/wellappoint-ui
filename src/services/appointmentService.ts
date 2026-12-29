@@ -1,5 +1,5 @@
 import { formatTime, formatDateTime } from '../utils/dateUtils';
-import type { UserAppointment, UserAppointmentsResponse } from '../types/global';
+import type { AvailableSlot, UserAppointment, UserAppointmentsResponse } from '../types/global';
 import { apiFetch } from '../config/api';
 
 // Re-export types from global
@@ -53,6 +53,23 @@ export interface ProviderAppointment {
   date: string;
   time: string;
   duration: number;
+}
+
+/** Times this appointment can move to, including within its own window. */
+export async function getRescheduleSlots(
+  username: string,
+  appointmentId: string,
+): Promise<AvailableSlot[]> {
+  const params = new URLSearchParams({ username, appointmentId });
+  const res = await apiFetch(`/api/appointments/reschedule-slots?${params}`, undefined, {
+    auth: true,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error ?? `Failed to load available times (${res.status})`);
+  }
+  const body = await res.json();
+  return body.data;
 }
 
 export async function listProviderAppointments(username: string): Promise<ProviderAppointment[]> {

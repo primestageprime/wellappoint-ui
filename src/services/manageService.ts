@@ -1,4 +1,5 @@
 import { apiFetch } from '../config/api';
+import type { AvailableSlot } from '../types/global';
 
 export interface ManageDetails {
   status: 'active' | 'past' | 'not_found';
@@ -38,6 +39,19 @@ export async function resolveManage(token: string): Promise<ResolveManageResult>
       durationMinutes: data.durationMinutes,
     },
   };
+}
+
+/** Times the appointment can move to. The token is the credential; no sign-in needed. */
+export async function getSlotsViaToken(token: string): Promise<AvailableSlot[]> {
+  const res = await apiFetch(
+    `/api/appointments/manage/slots?token=${encodeURIComponent(token)}`,
+  );
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error ?? `Failed to load available times (${res.status})`);
+  }
+  const body = await res.json();
+  return body.data;
 }
 
 export async function cancelViaToken(token: string, reason?: string): Promise<void> {

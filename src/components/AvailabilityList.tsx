@@ -1,4 +1,5 @@
-import { createResource, For, Show } from 'solid-js';
+import { For, Show } from 'solid-js';
+import { createResource } from '../utils/resource';
 import { useAuth } from '../auth/AuthProvider';
 import { getAvailableSlots, type AvailableSlot } from '../services/availabilityService';
 import { TimeItem, H3, H4, CenteredContent } from './visual';

@@ -1,4 +1,4 @@
-import { Briefcase as BriefcaseIcon } from 'lucide-solid';
+import { Briefcase as BriefcaseIcon } from '@lucide/solid';
 
 interface BriefcaseProps {
   class?: string;

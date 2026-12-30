@@ -1,4 +1,4 @@
-import { JSX } from 'solid-js';
+import { type JSX } from '@solidjs/web';
 import { H4 } from '../base/H4';
 
 interface DaySlotGroupProps {

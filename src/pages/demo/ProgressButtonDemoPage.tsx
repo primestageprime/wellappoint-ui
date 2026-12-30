@@ -128,31 +128,28 @@ export function ProgressButtonDemoPage() {
                   </label>
                   <div class="flex gap-2">
                     <button
-                      class="px-4 py-2 rounded-md text-sm font-medium transition-colors"
-                      classList={{
+                      class={['px-4 py-2 rounded-md text-sm font-medium transition-colors', {
                         'bg-primary text-white': demoStatus() === 'idle',
                         'bg-muted text-foreground': demoStatus() !== 'idle'
-                      }}
+                      }]}
                       onClick={() => setDemoStatus('idle')}
                     >
                       Idle
                     </button>
                     <button
-                      class="px-4 py-2 rounded-md text-sm font-medium transition-colors"
-                      classList={{
+                      class={['px-4 py-2 rounded-md text-sm font-medium transition-colors', {
                         'bg-primary text-white': demoStatus() === 'loading',
                         'bg-muted text-foreground': demoStatus() !== 'loading'
-                      }}
+                      }]}
                       onClick={() => setDemoStatus('loading')}
                     >
                       Loading
                     </button>
                     <button
-                      class="px-4 py-2 rounded-md text-sm font-medium transition-colors"
-                      classList={{
+                      class={['px-4 py-2 rounded-md text-sm font-medium transition-colors', {
                         'bg-primary text-white': demoStatus() === 'success',
                         'bg-muted text-foreground': demoStatus() !== 'success'
-                      }}
+                      }]}
                       onClick={() => setDemoStatus('success')}
                     >
                       Success

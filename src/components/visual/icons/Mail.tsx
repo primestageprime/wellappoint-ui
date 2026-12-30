@@ -1,4 +1,4 @@
-import { Mail as MailIcon } from 'lucide-solid';
+import { Mail as MailIcon } from '@lucide/solid';
 
 interface MailProps {
   class?: string;

@@ -1,6 +1,6 @@
+import { toAppAddress } from '../utils/appAddress';
 import { Show, createSignal } from 'solid-js';
 import { useAuth } from '../auth/AuthProvider';
-import { A } from '@solidjs/router';
 import {
   PageFrame,
   HeaderCard,
@@ -72,12 +72,12 @@ export function ProviderBookingForClientPage() {
           left={<Avatar username={() => auth.user()?.nickname || auth.user()?.email?.split('@')[0] || ''} />}
           right={
             <div class="flex items-center gap-2">
-              <A
-                href={`/admin/${providerUsername()}`}
+              <a
+                href={toAppAddress(`/admin/${providerUsername()}`)}
                 class="text-primary hover:text-primary/80 px-2"
               >
                 Back to Admin
-              </A>
+              </a>
               <LogoutButton onLogout={() => auth.logout()}>Logout</LogoutButton>
             </div>
           }
@@ -93,9 +93,9 @@ export function ProviderBookingForClientPage() {
               <p class="text-sm text-[#5a4510] mb-4">
                 No provider account exists for "{providerUsername()}".
               </p>
-              <A href="/" class="text-sm text-[#8B6914] hover:underline">
+              <a href={toAppAddress('/')} class="text-sm text-[#8B6914] hover:underline">
                 Go to home page
-              </A>
+              </a>
             </div>
           </Card>
         </Show>

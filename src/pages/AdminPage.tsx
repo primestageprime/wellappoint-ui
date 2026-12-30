@@ -1,7 +1,8 @@
+import { toAppAddress } from '../utils/appAddress';
 // src/pages/AdminPage.tsx
-import { createSignal, For, onMount, Show } from "solid-js";
-import { A, useNavigate, useParams } from "@solidjs/router";
-import { ExternalLink } from "lucide-solid";
+import { createSignal, For, onSettled, Show } from 'solid-js';
+import { useNavigate, useParams } from "@solidjs/router";
+import { ExternalLink } from "@lucide/solid";
 import {
   ActionPills,
   AdminCard,
@@ -37,7 +38,7 @@ export function AdminPage() {
   const [isExportingData, setIsExportingData] = createSignal(false);
   const [exportError, setExportError] = createSignal<string | null>(null);
 
-  onMount(() => {
+  onSettled(() => {
     refetch();
   });
 
@@ -63,7 +64,7 @@ export function AdminPage() {
     try {
       await deleteProviderAccount(params.username);
       closeDeleteDialog();
-      setTimeout(() => navigate("/admin/providers"), 500);
+      setTimeout(() => navigate(toAppAddress("/admin/providers")), 500);
     } catch (error) {
       const errorMsg =
         error instanceof Error ? error.message : "Failed to delete provider";
@@ -222,9 +223,9 @@ export function AdminPage() {
                 <p class="text-sm text-[#5a4510] mb-4">
                   No provider account exists for "{params.username}".
                 </p>
-                <A href="/" class="text-sm text-[#8B6914] hover:underline">
+                <a href={toAppAddress('/')} class="text-sm text-[#8B6914] hover:underline">
                   Go to home page
-                </A>
+                </a>
               </div>
             </Show>
 

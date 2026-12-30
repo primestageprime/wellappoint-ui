@@ -1,4 +1,5 @@
-import { JSX, Show } from 'solid-js';
+import { Show } from 'solid-js';
+import { type JSX } from '@solidjs/web';
 import { Card } from './Card';
 import { H3 } from '../base/H3';
 

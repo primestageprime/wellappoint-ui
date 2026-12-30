@@ -13,20 +13,20 @@
   },
   "dependencies": {
     "@auth0/auth0-spa-js": "^2.3.0",
-    "@kobalte/core": "^0.13.11",
-    "@solidjs/router": "^0.15.3",
-    "lucide-solid": "^0.542.0",
+    "@lucide/solid": "^1.96.0",
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.6",
     "qrcode-svg": "^1.1.0",
-    "solid-js": "^1.9.7",
-    "vite-plugin-solid": "^2.8.0"
+    "solid-js": "^2.0.6"
   },
   "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
     "@tailwindcss/postcss": "^4.1.12",
     "@types/node": "^20.0.0",
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.1.12",
     "typescript": "^5.9.3",
-    "vite": "^6.4.6"
+    "vite": "^8.4.5"
   }
 }

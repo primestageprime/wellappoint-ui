@@ -1,10 +1,4 @@
-import {
-  createContext,
-  useContext,
-  createSignal,
-  onMount,
-  Show,
-} from "solid-js";
+import { createContext, useContext, createSignal, onSettled, Show } from 'solid-js';
 import { Auth0Client } from "@auth0/auth0-spa-js";
 import { setAuth0Client } from "./authUtils";
 import { type UserProfile, type AuthContextType } from '../types/global';
@@ -42,7 +36,8 @@ export function AuthProvider(props: AuthProviderProps) {
   const [error, setError] = createSignal<string | null>(null);
   const [, setAuth0Config] = createSignal<any | null>(null);
 
-  onMount(async () => {
+  onSettled(() => {
+    void (async () => {
     try {
       const env = getRuntimeEnv();
       setAuth0Config(env);
@@ -145,6 +140,7 @@ export function AuthProvider(props: AuthProviderProps) {
     } finally {
       setLoading(false);
     }
+    })();
   });
 
   const login = async () => {
@@ -220,7 +216,7 @@ export function AuthProvider(props: AuthProviderProps) {
   };
 
   return (
-    <AuthContext.Provider
+    <AuthContext
       value={{
         isAuthenticated,
         user,
@@ -271,7 +267,7 @@ export function AuthProvider(props: AuthProviderProps) {
         </div>
       </Show>
       <Show when={!loading() && !error()}>{props.children}</Show>
-    </AuthContext.Provider>
+    </AuthContext>
   );
 }
 

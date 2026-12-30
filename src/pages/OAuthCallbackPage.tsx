@@ -1,4 +1,4 @@
-import { createSignal, onMount } from 'solid-js';
+import { createSignal, onSettled } from 'solid-js';
 import { useNavigate, useSearchParams } from '@solidjs/router';
 import { PageFrame, Content } from '../components/visual';
 import { apiFetch } from '../config/api';
@@ -57,11 +57,12 @@ export function OAuthCallbackPage() {
 
     setStatus('success');
     setTimeout(() => {
-      navigate(`/admin/create-provider?tokenKey=${tokenKey}`);
+      navigate(toAppAddress(`/admin/create-provider?tokenKey=${tokenKey}`));
     }, 1500);
   };
 
-  onMount(async () => {
+  onSettled(() => {
+    void (async () => {
     // Debug: log the full URL and search params
     console.log('OAuth Callback - Full URL:', window.location.href);
     console.log('OAuth Callback - Search:', window.location.search);
@@ -125,6 +126,7 @@ export function OAuthCallbackPage() {
       setStatus('error');
       setError(err instanceof Error ? err.message : 'Failed to exchange authorization code');
     }
+    })();
   });
 
   return (
@@ -160,7 +162,7 @@ export function OAuthCallbackPage() {
               <p class="text-red-700 font-medium">Authorization failed</p>
               <p class="text-sm text-red-600">{error()}</p>
               <button
-                onClick={() => navigate('/admin/create-provider')}
+                onClick={() => navigate(toAppAddress('/admin/create-provider'))}
                 class="mt-4 px-4 py-2 bg-[#8B6914] text-white rounded-md hover:bg-[#6d5410] transition-colors"
               >
                 Back to Provider Setup

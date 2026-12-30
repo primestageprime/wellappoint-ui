@@ -1,6 +1,6 @@
-import { JSX } from 'solid-js';
+import { type JSX } from '@solidjs/web';
 import { IconWithTitleAndSubtitle } from '../base/IconWithTitleAndSubtitle';
-import { X } from 'lucide-solid';
+import { X } from '@lucide/solid';
 
 interface ServiceSummaryCardProps {
   icon: JSX.Element;

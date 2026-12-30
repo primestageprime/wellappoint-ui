@@ -1,6 +1,6 @@
 import { createSignal, For } from 'solid-js';
 import { PageFrame, HeaderCard, Content, Avatar, Split, LogoutButton, AppointmentsContainer, AppointmentItem, CenteredContent, ActionButtons, PrimaryButton } from '../../components/visual';
-import { CheckCircle } from 'lucide-solid';
+import { CheckCircle } from '@lucide/solid';
 import { DemoLayout } from './DemoLayout';
 
 export function ReceiptStatePage() {

@@ -1,4 +1,4 @@
-import { A } from '@solidjs/router';
+import { toAppAddress } from '../../utils/appAddress';
 
 export function DemoNav() {
   const states = [
@@ -18,14 +18,12 @@ export function DemoNav() {
       <div class="max-w-7xl mx-auto px-4 py-3">
         <div class="flex flex-wrap gap-2 items-center justify-center">
           {states.map((state) => (
-            <A 
-              href={state.path}
-              class="px-3 py-1.5 text-xs font-semibold rounded-md transition-colors hover:bg-primary hover:text-primary-foreground"
-              activeClass="bg-primary text-primary-foreground"
-              inactiveClass="bg-background text-muted-foreground"
+            <a 
+              href={toAppAddress(state.path)}
+              class="px-3 py-1.5 text-xs font-semibold rounded-md transition-colors bg-background text-muted-foreground aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground hover:bg-primary hover:text-primary-foreground"
             >
               {state.label}
-            </A>
+            </a>
           ))}
         </div>
       </div>

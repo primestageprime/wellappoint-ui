@@ -1,7 +1,8 @@
-import { JSX, Show } from 'solid-js';
-import { A } from '@solidjs/router';
+import { toAppAddress } from '../../../utils/appAddress';
+import { Show } from 'solid-js';
+import { type JSX } from '@solidjs/web';
 import { IconWithTitleAndSubtitle } from './IconWithTitleAndSubtitle';
-import { ChevronRight, Clock } from 'lucide-solid';
+import { ChevronRight, Clock } from '@lucide/solid';
 import { manageHref } from '../../../utils/manageHref';
 
 interface AppointmentItemProps {
@@ -36,13 +37,13 @@ export function AppointmentItem(props: AppointmentItemProps) {
       }
     >
       {(link) => (
-        <A
-          href={link()}
+        <a
+          href={toAppAddress(link())}
           class={`flex items-center justify-between gap-2 p-3 bg-white rounded-lg border border-primary/10 hover:border-primary/40 hover:bg-primary/5 transition-colors cursor-pointer ${props.class || ''}`}
         >
           {content()}
           <ChevronRight class="w-4 h-4 text-primary shrink-0" />
-        </A>
+        </a>
       )}
     </Show>
   );

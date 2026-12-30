@@ -1,5 +1,6 @@
-import { createResource, Show } from 'solid-js';
-import { A } from '@solidjs/router';
+import { toAppAddress } from '../utils/appAddress';
+import { Show } from 'solid-js';
+import { createResource } from '../utils/resource';
 import { WellAppointLogo } from '../components/visual/icons';
 import { useAuth } from '../auth/AuthProvider';
 import { apiFetch } from '../config/api';
@@ -52,12 +53,12 @@ export function LandingPage() {
               <Show when={providerData()} fallback={
                 <>
                   <div class="text-center">
-                    <A
-                      href="/admin/create-provider"
+                    <a
+                      href={toAppAddress('/admin/create-provider')}
                       class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-[#8B6914] hover:bg-[#6d5410] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring transition-colors"
                     >
                       Become a Provider
-                    </A>
+                    </a>
                   </div>
                   <div class="text-center">
                     <p class="text-sm text-muted-foreground">
@@ -71,20 +72,20 @@ export function LandingPage() {
                     Welcome back, {auth.user()?.name || 'Provider'}
                   </p>
                   <div>
-                    <A
-                      href={`/admin/${providerData()}`}
+                    <a
+                      href={toAppAddress(`/admin/${providerData()}`)}
                       class="w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-[#8B6914] hover:bg-[#6d5410] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring transition-colors"
                     >
                       Go to Dashboard
-                    </A>
+                    </a>
                   </div>
                   <div>
-                    <A
-                      href={`/${providerData()}`}
+                    <a
+                      href={toAppAddress(`/${providerData()}`)}
                       class="w-full flex justify-center py-3 px-4 border border-gray-300 text-sm font-medium rounded-md text-card-foreground bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring transition-colors"
                     >
                       View Booking Page
-                    </A>
+                    </a>
                   </div>
                 </div>
               </Show>

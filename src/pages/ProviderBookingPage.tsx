@@ -1,6 +1,6 @@
+import { toAppAddress } from '../utils/appAddress';
 import { Show, createMemo } from 'solid-js';
 import { useAuth } from '../auth/AuthProvider';
-import { A } from '@solidjs/router';
 import {
   PageFrame,
   HeaderCard,
@@ -72,12 +72,12 @@ export function ProviderBookingPage() {
           right={
             <div class="flex items-center gap-2">
               <Show when={isProviderAdmin()}>
-                <A
-                  href={`/admin/${providerUsername()}`}
+                <a
+                  href={toAppAddress(`/admin/${providerUsername()}`)}
                   class="text-primary hover:text-primary/80 px-2"
                 >
                   Admin
-                </A>
+                </a>
               </Show>
               <LogoutButton onLogout={() => auth.logout()}>Logout</LogoutButton>
             </div>
@@ -94,9 +94,9 @@ export function ProviderBookingPage() {
               <p class="text-sm text-[#5a4510] mb-4">
                 We couldn't find a provider with the username "{providerUsername()}". They may have moved or the link may be incorrect.
               </p>
-              <A href="/" class="text-sm text-[#8B6914] hover:underline">
+              <a href={toAppAddress('/')} class="text-sm text-[#8B6914] hover:underline">
                 Go to home page
-              </A>
+              </a>
             </div>
           </Card>
         </Show>

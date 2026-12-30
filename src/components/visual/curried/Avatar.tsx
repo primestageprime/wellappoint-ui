@@ -1,5 +1,5 @@
 import { Show } from 'solid-js';
-import { User as UserIcon } from 'lucide-solid';
+import { User as UserIcon } from '@lucide/solid';
 
 interface AvatarProps {
   username: () => string;

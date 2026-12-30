@@ -1,4 +1,6 @@
-import { createContext, useContext, JSX, createResource, createSignal, Resource, Accessor } from 'solid-js';
+import { createContext, useContext, createSignal, Accessor } from 'solid-js';
+import { type JSX } from '@solidjs/web';
+import { createResource, type Resource } from '../utils/resource';
 import { useParams } from '@solidjs/router';
 import { apiFetch } from '../config/api';
 import { checkTokenStatus } from '../services/providerService';
@@ -232,9 +234,9 @@ export function AdminProvider(props: { children: JSX.Element }) {
   };
 
   return (
-    <AdminContext.Provider value={value}>
+    <AdminContext value={value}>
       {props.children}
-    </AdminContext.Provider>
+    </AdminContext>
   );
 }
 

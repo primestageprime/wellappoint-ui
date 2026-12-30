@@ -1,5 +1,6 @@
-import { createContext, useContext, JSX, createMemo } from 'solid-js';
-import { createStore } from 'solid-js/store';
+import { createContext, useContext, createMemo } from 'solid-js';
+import { type JSX } from '@solidjs/web';
+import { createStore } from 'solid-js';
 import { getBookingState, type BookingState, type BookingStateMachineResult } from '../utils/bookingStateMachine';
 
 interface BookingActions {
@@ -42,63 +43,71 @@ export function BookingProvider(props: { children: JSX.Element }) {
 
   const actions: BookingActions = {
     selectService: (serviceName: string) => {
-      setState({
+      setState((s) => {
+        Object.assign(s, {
         selectedService: serviceName,
         selectedDuration: null,
         selectedSlot: null,
         appointmentConfirmed: null,
+        });
       });
     },
 
     unselectService: () => {
-      setState({
+      setState((s) => {
+        Object.assign(s, {
         selectedService: null,
         selectedDuration: null,
         selectedSlot: null,
         appointmentConfirmed: null,
+        });
       });
     },
 
     selectDuration: (duration: number) => {
-      setState('selectedDuration', duration);
-      setState('selectedSlot', null);
-      setState('isLoadingSlots', true);
+      setState((s) => { s.selectedDuration = duration; });
+      setState((s) => { s.selectedSlot = null; });
+      setState((s) => { s.isLoadingSlots = true; });
       
       // Reset loading after slot calculation (happens in useAvailability)
-      setTimeout(() => setState('isLoadingSlots', false), 100);
+      setTimeout(() => setState((s) => { s.isLoadingSlots = false; }), 100);
     },
 
     unselectDuration: () => {
-      setState({
+      setState((s) => {
+        Object.assign(s, {
         selectedDuration: null,
         selectedSlot: null,
+        });
       });
     },
 
     selectSlot: (slot: any) => {
-      setState('selectedSlot', slot);
+      setState((s) => { s.selectedSlot = slot; });
     },
 
     goBackToSlots: () => {
-      setState('selectedSlot', null);
+      setState((s) => { s.selectedSlot = null; });
     },
 
     setSubmitting: (isSubmitting: boolean) => {
-      setState('isSubmitting', isSubmitting);
+      setState((s) => { s.isSubmitting = isSubmitting; });
     },
 
     setConfirmed: (confirmed: boolean) => {
-      setState('appointmentConfirmed', confirmed);
+      setState((s) => { s.appointmentConfirmed = confirmed; });
     },
 
     reset: () => {
-      setState({
+      setState((s) => {
+        Object.assign(s, {
         selectedService: null,
         selectedDuration: null,
         selectedSlot: null,
         isLoadingSlots: false,
         isSubmitting: false,
         appointmentConfirmed: null,
+        });
       });
     },
   };
@@ -110,9 +119,9 @@ export function BookingProvider(props: { children: JSX.Element }) {
   };
 
   return (
-    <BookingContext.Provider value={value}>
+    <BookingContext value={value}>
       {props.children}
-    </BookingContext.Provider>
+    </BookingContext>
   );
 }
 

@@ -1,5 +1,6 @@
 import { Show } from 'solid-js';
-import { Router, Route, useLocation, type RouteSectionProps } from '@solidjs/router';
+import { createRouter, useLocation, type RouteSectionProps } from '@solidjs/router';
+import { type Component } from 'solid-js';
 import { AuthProvider, useAuth } from './auth/AuthProvider';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { BookingProvider } from './stores/bookingStore';
@@ -53,7 +54,7 @@ function RouteErrorLayout(props: RouteSectionProps) {
   const location = useLocation();
   return (
     <Show when={location.pathname} keyed>
-      <AppErrorBoundary scope="this page">{props.children}</AppErrorBoundary>
+      {(_pathname) => <AppErrorBoundary scope="this page">{props.children}</AppErrorBoundary>}
     </Show>
   );
 }
@@ -103,66 +104,75 @@ function AdminPageWrapper() {
   );
 }
 
-function App() {
-  const auth = useAuth();
+/** A page that needs a signed-in user; anyone else gets the login page at the same address. */
+function signedIn(Page: Component) {
+  return function SignedInPage() {
+    const auth = useAuth();
+    return (
+      <Show when={auth.isAuthenticated()} fallback={<LoginWrapper />}>
+        <Page />
+      </Show>
+    );
+  };
+}
 
+const AppRouter = createRouter({
+  base: APP_BASE,
+  routes: [
+    // Public pages - always accessible without authentication
+    { path: '/privacy', component: PrivacyPolicyPage },
+    { path: '/terms', component: TermsPage },
+    { path: '/manage/:token', component: ManagePage },
+
+    // Default route - redirect to user's provider page
+    { path: '/', component: signedIn(LandingPage) },
+    // Client-facing landing page
+    { path: '/:username', component: signedIn(ClientLandingWrapper) },
+    // Booking flow (moved from /:username)
+    { path: '/:username/book', component: signedIn(ProviderBookingPageWrapper) },
+    // Provider re-authentication
+    { path: '/:username/authorize', component: signedIn(ProviderReauthPage) },
+    // Provider signup QR code page
+    { path: '/provider', component: signedIn(ProviderSignupQRPage) },
+
+    // Admin routes
+    { path: '/admin/create-provider', component: signedIn(CreateProviderPage) },
+    { path: '/admin/providers', component: signedIn(ProvidersPage) },
+    { path: '/admin/oauth-setup', component: signedIn(OAuthSetupPage) },
+    { path: '/admin/oauth-callback', component: signedIn(OAuthCallbackPage) },
+    { path: '/admin/:username/headshot', component: signedIn(HeadshotSettingsPage) },
+    { path: '/admin/:username/settings', component: signedIn(ProviderSettingsPage) },
+    { path: '/admin/:username/book', component: signedIn(ProviderBookingForClientWrapper) },
+    { path: '/admin/:username/print-qr', component: signedIn(PrintQRPage) },
+    { path: '/admin/:username', component: signedIn(AdminPageWrapper) },
+
+    // Legacy routes for backward compatibility
+    { path: '/booking', component: signedIn(BookingPage) },
+
+    // Demo state pages
+    { path: '/demo', component: signedIn(DemoIndexPage) },
+    { path: '/demo/components', component: signedIn(ComponentsStatePage) },
+    { path: '/demo/components/progress-button', component: signedIn(ProgressButtonDemoPage) },
+    { path: '/demo/login', component: signedIn(LoginStatePage) },
+    { path: '/demo/choose-service', component: signedIn(ChooseServiceStatePage) },
+    { path: '/demo/choose-duration', component: signedIn(ChooseDurationStatePage) },
+    { path: '/demo/finding-slots', component: signedIn(FindingSlotsStatePage) },
+    { path: '/demo/choose-slot', component: signedIn(ChooseSlotStatePage) },
+    { path: '/demo/confirm', component: signedIn(ConfirmStatePage) },
+    { path: '/demo/processing', component: signedIn(ProcessingStatePage) },
+    { path: '/demo/receipt', component: signedIn(ReceiptStatePage) },
+
+    // Anything else
+    { path: '*', component: LoginWrapper },
+  ],
+});
+
+function App() {
   return (
     <BookingProvider>
       <div class="min-h-screen flex flex-col">
         <div class="flex-1">
-          <Router base={APP_BASE} root={RouteErrorLayout}>
-            {/* Public pages - always accessible without authentication */}
-            <Route path="/privacy" component={PrivacyPolicyPage} />
-            <Route path="/terms" component={TermsPage} />
-            <Route path="/manage/:token" component={ManagePage} />
-
-            <Show when={auth.isAuthenticated()}>
-              {/* Default route - redirect to user's provider page */}
-              <Route path="/" component={LandingPage} />
-              
-              {/* Client-facing landing page */}
-              <Route path="/:username" component={ClientLandingWrapper} />
-
-              {/* Booking flow (moved from /:username) */}
-              <Route path="/:username/book" component={ProviderBookingPageWrapper} />
-              
-              {/* Provider re-authentication */}
-              <Route path="/:username/authorize" component={ProviderReauthPage} />
-              
-              {/* Provider signup QR code page */}
-              <Route path="/provider" component={ProviderSignupQRPage} />
-              
-              {/* Admin routes - specific routes must come before dynamic :username route */}
-              <Route path="/admin/create-provider" component={CreateProviderPage} />
-              <Route path="/admin/providers" component={ProvidersPage} />
-              <Route path="/admin/oauth-setup" component={OAuthSetupPage} />
-              <Route path="/admin/oauth-callback" component={OAuthCallbackPage} />
-              <Route path="/admin/:username/headshot" component={HeadshotSettingsPage} />
-              <Route path="/admin/:username/settings" component={ProviderSettingsPage} />
-              <Route path="/admin/:username/book" component={ProviderBookingForClientWrapper} />
-              <Route path="/admin/:username/print-qr" component={PrintQRPage} />
-              <Route path="/admin/:username" component={AdminPageWrapper} />
-              
-              {/* Legacy routes for backward compatibility */}
-              <Route path="/booking" component={BookingPage} />
-              
-              {/* Demo state pages */}
-              <Route path="/demo" component={DemoIndexPage} />
-              <Route path="/demo/components" component={ComponentsStatePage} />
-              <Route path="/demo/components/progress-button" component={ProgressButtonDemoPage} />
-              <Route path="/demo/login" component={LoginStatePage} />
-              <Route path="/demo/choose-service" component={ChooseServiceStatePage} />
-              <Route path="/demo/choose-duration" component={ChooseDurationStatePage} />
-              <Route path="/demo/finding-slots" component={FindingSlotsStatePage} />
-              <Route path="/demo/choose-slot" component={ChooseSlotStatePage} />
-              <Route path="/demo/confirm" component={ConfirmStatePage} />
-              <Route path="/demo/processing" component={ProcessingStatePage} />
-              <Route path="/demo/receipt" component={ReceiptStatePage} />
-            </Show>
-            
-            {/* Login route - accessible when not authenticated */}
-            <Route path="*" component={LoginWrapper} />
-          </Router>
+          <AppRouter>{(props) => <RouteErrorLayout {...props} />}</AppRouter>
         </div>
         <Footer />
       </div>

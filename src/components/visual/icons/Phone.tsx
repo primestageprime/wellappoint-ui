@@ -1,4 +1,4 @@
-import { Phone as PhoneIcon } from 'lucide-solid';
+import { Phone as PhoneIcon } from '@lucide/solid';
 
 interface PhoneProps {
   class?: string;

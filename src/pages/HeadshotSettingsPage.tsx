@@ -1,5 +1,7 @@
-import { createSignal, Show, createResource } from 'solid-js';
-import { useNavigate, useParams, A } from '@solidjs/router';
+import { toAppAddress } from '../utils/appAddress';
+import { createSignal, Show } from 'solid-js';
+import { createResource } from '../utils/resource';
+import { useNavigate, useParams } from '@solidjs/router';
 import { useAuth } from '../auth/AuthProvider';
 import { PageFrame, Content, SectionCard } from '../components/visual';
 import { HeadshotPicker } from '../components/HeadshotPicker';
@@ -15,7 +17,7 @@ export function HeadshotSettingsPage() {
   const [provider, { refetch }] = createResource(username, getProviderDetails);
 
   if (!auth.isAuthenticated()) {
-    navigate('/');
+    navigate(toAppAddress('/'));
   }
 
   return (
@@ -43,12 +45,12 @@ export function HeadshotSettingsPage() {
           </SectionCard>
 
           <div class="text-center mt-6">
-            <A
-              href={`/admin/${username()}`}
+            <a
+              href={toAppAddress(`/admin/${username()}`)}
               class="text-sm text-primary hover:text-primary/80"
             >
               Back to Admin Dashboard
-            </A>
+            </a>
           </div>
         </div>
       </Content>

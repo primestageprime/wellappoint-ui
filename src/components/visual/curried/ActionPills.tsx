@@ -1,5 +1,6 @@
-import { For, JSX } from "solid-js";
-import { A } from "@solidjs/router";
+import { toAppAddress } from '../../../utils/appAddress';
+import { For } from 'solid-js';
+import { type JSX } from '@solidjs/web';
 
 interface ActionPill {
   label: string;
@@ -17,8 +18,8 @@ export function ActionPills(props: ActionPillsProps) {
     <div class="flex flex-wrap gap-2">
       <For each={props.pills}>
         {(pill) => (
-          <A
-            href={pill.href}
+          <a
+            href={toAppAddress(pill.href)}
             class={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium no-underline transition-colors ${
               pill.primary
                 ? "bg-[#8B6914] text-white hover:bg-[#6d5410]"
@@ -27,7 +28,7 @@ export function ActionPills(props: ActionPillsProps) {
           >
             {pill.icon}
             {pill.label}
-          </A>
+          </a>
         )}
       </For>
     </div>

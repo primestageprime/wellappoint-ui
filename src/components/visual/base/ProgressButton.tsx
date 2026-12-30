@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, Show, createEffect } from 'solid-js';
+import { createSignal, Show, createEffect } from 'solid-js';
 import { taskMetrics } from '../../../utils/taskMetrics';
 
 interface ProgressButtonProps {
@@ -41,41 +41,36 @@ export function ProgressButton(props: ProgressButtonProps) {
     return props.fixedProgress !== undefined ? props.fixedProgress : progress();
   };
 
-  // Start progress when loading begins
-  createEffect(() => {
-    // Don't run automatic progress if fixedProgress is provided
-    if (props.fixedProgress !== undefined) return;
+  // Run the progress bar while loading; finish it when loading ends.
+  // Automatic progress is off when fixedProgress is provided.
+  createEffect(
+    () => ({ automatic: props.fixedProgress === undefined, loading: props.isLoading }),
+    ({ automatic, loading }) => {
+      if (!automatic) return;
 
-    if (props.isLoading && !startTime()) {
-      setStartTime(Date.now());
-      setProgress(0);
+      if (loading) {
+        const started = Date.now();
+        const duration = getEstimatedDuration();
+        setStartTime(started);
+        setProgress(0);
 
-      const duration = getEstimatedDuration();
+        const interval = setInterval(() => {
+          const rawProgress = ((Date.now() - started) / duration) * 100;
+          setProgress(Math.min(rawProgress, 100));
+          if (rawProgress >= 100) clearInterval(interval);
+        }, 50);
 
-      const interval = setInterval(() => {
-        const elapsed = Date.now() - startTime()!;
-        const rawProgress = (elapsed / duration) * 100;
-        // Animate smoothly to 100%
-        setProgress(Math.min(rawProgress, 100));
+        return () => clearInterval(interval);
+      }
 
-        // Stop if we reach 100% or if loading completes
-        if (rawProgress >= 100 || !props.isLoading) {
-          clearInterval(interval);
-        }
-      }, 50);
-
-      onCleanup(() => clearInterval(interval));
-    }
-
-    // When loading completes, jump to 100%
-    if (!props.isLoading && startTime()) {
-      setProgress(100);
-      // Reset after animation completes
-      setTimeout(() => {
-        setStartTime(null);
-      }, 500);
-    }
-  });
+      if (startTime()) {
+        setProgress(100);
+        // Reset after animation completes
+        const reset = setTimeout(() => setStartTime(null), 500);
+        return () => clearTimeout(reset);
+      }
+    },
+  );
 
   // Determine background color based on state
   const backgroundColor = () => {
@@ -93,8 +88,7 @@ export function ProgressButton(props: ProgressButtonProps) {
       type={props.type || 'submit'}
       disabled={props.disabled || props.isLoading || props.isSuccess}
       onClick={props.onClick}
-      class="progress-btn"
-      classList={{ active: props.isLoading }}
+      class={['progress-btn', { active: !!props.isLoading }]}
       style={{
         position: 'relative',
         width: '100%',

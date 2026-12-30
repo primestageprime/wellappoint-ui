@@ -4,7 +4,7 @@ import { Ratio } from '../base/Ratio';
 import { AppointmentItem } from '../base/AppointmentItem';
 import { H3 } from '../base/H3';
 import { Card } from './Card';
-import { Calendar } from 'lucide-solid';
+import { Calendar } from '@lucide/solid';
 import { type AppointmentsCardProps } from '../../../types/visual';
 
 export function AppointmentsCard(props: AppointmentsCardProps) {

@@ -1,4 +1,6 @@
-import { createContext, useContext, JSX, createResource, Resource, onMount, onCleanup } from 'solid-js';
+import { createContext, useContext, onSettled } from 'solid-js';
+import { type JSX } from '@solidjs/web';
+import { createResource, type Resource } from '../utils/resource';
 import { useParams } from '@solidjs/router';
 import { useAuth } from '../auth/AuthProvider';
 import { apiFetch } from '../config/api';
@@ -100,14 +102,12 @@ export function CalendarProvider(props: { children: JSX.Element }) {
   );
   
   // Auto-refresh every 5 minutes
-  onMount(() => {
+  onSettled(() => {
     const intervalId = setInterval(() => {
       refetch();
     }, 5 * 60 * 1000); // 5 minutes
     
-    onCleanup(() => {
-      clearInterval(intervalId);
-    });
+    return () => clearInterval(intervalId);
   });
   
   const value: CalendarContextValue = {
@@ -116,9 +116,9 @@ export function CalendarProvider(props: { children: JSX.Element }) {
   };
   
   return (
-    <CalendarContext.Provider value={value}>
+    <CalendarContext value={value}>
       {props.children}
-    </CalendarContext.Provider>
+    </CalendarContext>
   );
 }
 

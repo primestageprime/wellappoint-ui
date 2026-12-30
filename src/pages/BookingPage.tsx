@@ -1,4 +1,5 @@
-import { createSignal, createEffect, createResource, Show } from 'solid-js';
+import { createSignal, createEffect, onSettled, Show } from 'solid-js';
+import { createResource } from '../utils/resource';
 import { useAuth } from '../auth/AuthProvider';
 import { ServicesList } from '../components/ServicesList';
 import { DurationsList } from '../components/DurationsList';
@@ -74,16 +75,17 @@ export function BookingPage() {
     }
   };
 
-  createEffect(() => {
-    fetchServices();
+  onSettled(() => {
+    void fetchServices();
   });
 
   // Reset loadingAppointments when appointments are refreshed
-  createEffect(() => {
-    if (appointments()) {
-      setLoadingAppointments(false);
-    }
-  });
+  createEffect(
+    () => appointments(),
+    (loaded) => {
+      if (loaded) setLoadingAppointments(false);
+    },
+  );
 
 
 

@@ -1,5 +1,5 @@
-import { JSX } from 'solid-js';
-import { LogOut } from 'lucide-solid';
+import { type JSX } from '@solidjs/web';
+import { LogOut } from '@lucide/solid';
 import { Button } from '../base';
 
 interface LogoutButtonProps {

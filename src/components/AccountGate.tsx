@@ -1,5 +1,8 @@
-import { createResource, createSignal, type JSX, Show } from 'solid-js';
-import { A, useLocation, useParams } from '@solidjs/router';
+import { toAppAddress } from '../utils/appAddress';
+import { createSignal, Show } from 'solid-js';
+import { type JSX } from '@solidjs/web';
+import { createResource } from '../utils/resource';
+import { useLocation, useParams } from '@solidjs/router';
 import { Card, PageFrame, SectionHeading, StandardButton } from './visual';
 import { getAccount, notifyProvider } from '../services/accountService';
 import { adminNotice } from '../utils/accountView';
@@ -27,9 +30,9 @@ export function AccountBanner() {
           <p class="font-semibold">{notice().title}</p>
           <p class="text-sm">{notice().detail}</p>
           <Show when={!location.pathname.endsWith('/settings')}>
-            <A href={`/admin/${username()}/settings`} class="text-sm underline">
+            <a href={toAppAddress(`/admin/${username()}/settings`)} class="text-sm underline">
               Go to billing
-            </A>
+            </a>
           </Show>
         </div>
       )}

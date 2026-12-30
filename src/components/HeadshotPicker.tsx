@@ -1,5 +1,5 @@
-import { createSignal, Show, onMount } from 'solid-js';
-import { User as UserIcon } from 'lucide-solid';
+import { createSignal, Show, onSettled } from 'solid-js';
+import { User as UserIcon } from '@lucide/solid';
 import { getGoogleProfilePicture, uploadHeadshot, setHeadshotFromGoogle } from '../services/providerService';
 import { apiFetch } from '../config/api';
 
@@ -18,13 +18,15 @@ export function HeadshotPicker(props: HeadshotPickerProps) {
   const [error, setError] = createSignal<string | null>(null);
   const [needsReauth, setNeedsReauth] = createSignal(false);
 
-  onMount(async () => {
+  onSettled(() => {
+    void (async () => {
     try {
       const url = await getGoogleProfilePicture(props.username);
       setGooglePicUrl(url);
     } catch (e) {
       console.warn('Could not fetch Google profile picture:', e);
     }
+    })();
   });
 
   const handleFileSelect = (e: Event) => {
@@ -133,7 +135,7 @@ export function HeadshotPicker(props: HeadshotPickerProps) {
           <img
             src={displayUrl()!}
             alt="Profile photo preview"
-            referrerPolicy="no-referrer"
+            referrerpolicy="no-referrer"
             class="w-24 h-24 rounded-full object-cover border-2 border-primary/20 mx-auto"
           />
           <Show when={props.currentHeadshot && !previewUrl()}>
@@ -160,7 +162,7 @@ export function HeadshotPicker(props: HeadshotPickerProps) {
             <img
               src={googlePicUrl()!}
               alt="Google profile"
-              referrerPolicy="no-referrer"
+              referrerpolicy="no-referrer"
               class="w-16 h-16 rounded-full object-cover mx-auto mb-2"
             />
             <div class="font-semibold text-sm">Use Google Photo</div>

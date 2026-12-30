@@ -1,4 +1,4 @@
-import { User as UserIcon } from 'lucide-solid';
+import { User as UserIcon } from '@lucide/solid';
 
 interface UserProps {
   class?: string;

@@ -1,4 +1,4 @@
-import { A } from '@solidjs/router';
+import { toAppAddress } from '../../utils/appAddress';
 import { PageFrame, Content } from '../../components/visual';
 
 export function DemoIndexPage() {
@@ -64,8 +64,8 @@ export function DemoIndexPage() {
 
           <div class="grid gap-4 max-w-3xl mx-auto">
             {demoPages.map((page) => (
-              <A 
-                href={page.path}
+              <a 
+                href={toAppAddress(page.path)}
                 class="block p-6 border border-primary/20 rounded-lg hover:border-primary hover:bg-primary/5 transition-all group"
               >
                 <div class="flex justify-between items-start">
@@ -84,7 +84,7 @@ export function DemoIndexPage() {
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
-              </A>
+              </a>
             ))}
           </div>
 

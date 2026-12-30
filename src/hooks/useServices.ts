@@ -43,13 +43,15 @@ export function useServices(username: () => string, onServiceSelect?: (serviceNa
   };
 
   // Auto-fetch services when username changes
-  createEffect(() => {
-    const currentUsername = username();
-    console.log('🔍 createEffect - username:', currentUsername);
-    if (currentUsername) {
-      fetchServices();
-    }
-  });
+  createEffect(
+    () => username(),
+    (currentUsername) => {
+      console.log('🔍 createEffect - username:', currentUsername);
+      if (currentUsername) {
+        void fetchServices();
+      }
+    },
+  );
 
   return {
     services,

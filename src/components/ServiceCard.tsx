@@ -1,4 +1,4 @@
-import { Heart, Infinity, Footprints, ChevronRight } from 'lucide-solid';
+import { Heart, Infinity, Footprints, ChevronRight } from '@lucide/solid';
 
 interface ServiceCardProps {
   name: string;

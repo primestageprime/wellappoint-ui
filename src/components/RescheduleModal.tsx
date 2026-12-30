@@ -1,4 +1,5 @@
-import { createResource, createSignal, For, Show } from 'solid-js';
+import { createSignal, For, Show } from 'solid-js';
+import { createResource } from '../utils/resource';
 import {
   getRescheduleSlots,
   type ProviderAppointment,

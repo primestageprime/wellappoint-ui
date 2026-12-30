@@ -1,4 +1,4 @@
-import { Clock } from 'lucide-solid';
+import { Clock } from '@lucide/solid';
 
 interface TimeItemProps {
   time: string;

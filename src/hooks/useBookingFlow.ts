@@ -1,4 +1,5 @@
-import { createMemo, createResource, createSignal, type Accessor } from 'solid-js';
+import { createMemo, createSignal, type Accessor } from 'solid-js';
+import { createResource } from '../utils/resource';
 import { useParams } from '@solidjs/router';
 import { taskMetrics } from '../utils/taskMetrics';
 import { animateProgress } from '../utils/progressAnimation';

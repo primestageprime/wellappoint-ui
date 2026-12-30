@@ -1,9 +1,10 @@
-import { JSX, Show } from 'solid-js';
+import { Show } from 'solid-js';
+import { type JSX } from '@solidjs/web';
 import { IconWithText } from '../base/IconWithText';
 import { Ratio } from '../base/Ratio';
 import { H3 } from '../base/H3';
 import { Card } from './Card';
-import { Calendar } from 'lucide-solid';
+import { Calendar } from '@lucide/solid';
 
 interface AppointmentsContainerProps {
   appointmentRequestCap?: number;

@@ -1,4 +1,4 @@
-import { createResource } from 'solid-js';
+import { createResource } from '../utils/resource';
 import { Provider } from '../types/provider';
 import { getProviderDetails } from '../services/providerService';
 
@@ -32,7 +32,7 @@ export function ProviderCard(props: ProviderCardProps) {
               <img
                 src={provider()!.headshot}
                 alt={provider()!.name}
-                referrerPolicy="no-referrer"
+                referrerpolicy="no-referrer"
                 class="w-full h-full object-cover"
               />
             ) : (

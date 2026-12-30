@@ -1,4 +1,4 @@
-import { User as UserIcon } from 'lucide-solid';
+import { User as UserIcon } from '@lucide/solid';
 
 interface ProfilePicProps {
   src?: string;
@@ -13,7 +13,7 @@ export function ProfilePic(props: ProfilePicProps) {
         <img
           src={props.src}
           alt={props.alt}
-          referrerPolicy="no-referrer"
+          referrerpolicy="no-referrer"
           class="w-20 h-20 rounded-full object-cover border-2 border-primary/20"
         />
       ) : (

@@ -1,4 +1,4 @@
-import { MapPin as MapPinIcon } from 'lucide-solid';
+import { MapPin as MapPinIcon } from '@lucide/solid';
 
 interface MapPinProps {
   class?: string;

@@ -1,17 +1,18 @@
 import { WellAppointLogo } from "../components/visual/icons";
 import { useAuth } from "../auth/AuthProvider";
-import { createEffect } from "solid-js";
+import { createEffect } from 'solid-js';
 import { type LoginPageProps } from "../types/components";
 
 export function LoginPage(props: LoginPageProps) {
   const auth = useAuth();
 
   // Store the intended URL for post-login redirect
-  createEffect(() => {
-    if (props.intendedUrl) {
-      sessionStorage.setItem("intendedUrl", props.intendedUrl);
-    }
-  });
+  createEffect(
+    () => props.intendedUrl,
+    (intendedUrl) => {
+      if (intendedUrl) sessionStorage.setItem('intendedUrl', intendedUrl);
+    },
+  );
 
   return (
     <div class="min-h-screen flex items-center justify-center bg-background py-12 px-4 sm:px-6 lg:px-8">

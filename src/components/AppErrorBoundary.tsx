@@ -1,4 +1,5 @@
-import { ErrorBoundary, type JSX } from 'solid-js';
+import { Errored } from 'solid-js';
+import { type JSX } from '@solidjs/web';
 import { PageFrame, CenteredContent, H3, SmallText, StandardButton } from './visual';
 
 interface AppErrorBoundaryProps {
@@ -16,8 +17,9 @@ interface AppErrorBoundaryProps {
  */
 export function AppErrorBoundary(props: AppErrorBoundaryProps) {
   return (
-    <ErrorBoundary
-      fallback={(error: unknown, reset: () => void) => {
+    <Errored
+      fallback={(caught: () => unknown, reset: () => void) => {
+        const error = caught();
         // Surface the underlying error for debugging — the UI intentionally
         // hides the raw message from end users.
         console.error('Render error caught by AppErrorBoundary:', error);
@@ -62,6 +64,6 @@ export function AppErrorBoundary(props: AppErrorBoundaryProps) {
       }}
     >
       {props.children}
-    </ErrorBoundary>
+    </Errored>
   );
 }

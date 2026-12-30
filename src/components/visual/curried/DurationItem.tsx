@@ -1,6 +1,6 @@
-import { JSX } from 'solid-js';
+import { type JSX } from '@solidjs/web';
 import { IconWithTitleAndSubtitle } from '../base/IconWithTitleAndSubtitle';
-import { Clock } from 'lucide-solid';
+import { Clock } from '@lucide/solid';
 
 interface DurationItemProps {
   duration: string;

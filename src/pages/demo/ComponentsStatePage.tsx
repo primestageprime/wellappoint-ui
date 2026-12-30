@@ -1,5 +1,5 @@
+import { toAppAddress } from '../../utils/appAddress';
 import { createSignal } from 'solid-js';
-import { A } from '@solidjs/router';
 import { PageFrame, HeaderCard, Content, Avatar, Split, LogoutButton, Spinner, ProgressButton, MailLink, PhoneNumber, ProviderContent } from '../../components/visual';
 import { ServicesList } from '../../components/ServicesList';
 import { DurationsList } from '../../components/DurationsList';
@@ -129,12 +129,12 @@ export function ComponentsStatePage() {
           <div>
             <div class="flex items-center justify-between mb-3">
               <h3 class="text-xl font-semibold text-primary">ProgressButton Component</h3>
-              <A
-                href="/demo/components/progress-button"
+              <a
+                href={toAppAddress('/demo/components/progress-button')}
                 class="text-sm text-primary hover:underline"
               >
                 View detailed page →
-              </A>
+              </a>
             </div>
             <div class="space-y-6 bg-card p-6 rounded-lg">
               <div>

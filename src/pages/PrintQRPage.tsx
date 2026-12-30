@@ -1,6 +1,7 @@
 import { APP_BASE } from '../utils/appAddress';
 // src/pages/PrintQRPage.tsx
-import { Show, createSignal, createResource } from "solid-js";
+import { Show, createSignal } from 'solid-js';
+import { createResource } from '../utils/resource';
 import { useParams } from "@solidjs/router";
 import { QRCode } from "../components/visual";
 import { fetchProviderConfig } from "../services/providerConfigService";
@@ -44,7 +45,7 @@ function ProviderPhoto(props: {
         <img
           src={props.headshot}
           alt={props.name}
-          referrerPolicy="no-referrer"
+          referrerpolicy="no-referrer"
           class="rounded-full object-cover border-2 border-[#8B6914]/20 shrink-0"
           style={{ width: `${props.sizePx}px`, height: `${props.sizePx}px` }}
         />
@@ -80,11 +81,10 @@ export function PrintQRPage() {
 
   return (
     <div
-      class="min-h-screen bg-[#faf8f3] px-4 py-6"
-      classList={{
+      class={['min-h-screen bg-[#faf8f3] px-4 py-6', {
         "print-card": printFormat() === "card",
         "print-poster": printFormat() === "poster",
-      }}
+      }]}
     >
       <style>{`
         @media print {

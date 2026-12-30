@@ -1,5 +1,5 @@
 import { IconWithTitleAndSubtitle } from '../base/IconWithTitleAndSubtitle';
-import { Clock, X } from 'lucide-solid';
+import { Clock, X } from '@lucide/solid';
 
 interface DurationSummaryCardProps {
   duration: number;

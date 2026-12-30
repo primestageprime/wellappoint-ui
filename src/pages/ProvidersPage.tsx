@@ -1,4 +1,6 @@
-import { createResource, createSignal, For, Show, createEffect } from 'solid-js';
+import { toAppAddress } from '../utils/appAddress';
+import { createSignal, For, Show, createEffect } from 'solid-js';
+import { createResource } from '../utils/resource';
 import { useNavigate } from '@solidjs/router';
 import { useAuth } from '../auth/AuthProvider';
 import { apiFetch } from '../config/api';
@@ -97,12 +99,14 @@ export function ProvidersPage() {
   };
 
   // Redirect if not authorized
-  createEffect(() => {
-    if (auth.isAuthenticated() && !isAuthorized()) {
+  createEffect(
+    () => auth.isAuthenticated() && !isAuthorized(),
+    (unauthorized) => {
+      if (!unauthorized) return;
       console.warn('Unauthorized access attempt to /admin/providers by:', loggedInUsername());
-      navigate('/');
-    }
-  });
+      navigate(toAppAddress('/'));
+    },
+  );
 
   const openDeleteDialog = (provider: Provider) => {
     console.log('🔴 Opening delete dialog for:', provider.name);

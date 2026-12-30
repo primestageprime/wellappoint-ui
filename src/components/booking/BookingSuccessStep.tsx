@@ -1,5 +1,5 @@
 import { For, Show } from 'solid-js';
-import { CheckCircle } from 'lucide-solid';
+import { CheckCircle } from '@lucide/solid';
 import { 
   AppointmentsContainer,
   AppointmentItem,

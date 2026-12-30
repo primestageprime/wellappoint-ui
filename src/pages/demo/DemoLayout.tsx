@@ -1,5 +1,5 @@
 import { DemoNav } from './DemoNav';
-import { type JSX } from 'solid-js';
+import { type JSX } from '@solidjs/web';
 
 interface DemoLayoutProps {
   children: JSX.Element;

@@ -1,3 +1,4 @@
+import { toAppAddress } from '../utils/appAddress';
 import { createSignal } from 'solid-js';
 import { useParams, useNavigate } from '@solidjs/router';
 import { 
@@ -117,7 +118,7 @@ export function ProviderReauthPage() {
         setSuccess(`Provider ${providerUsername()} re-authenticated successfully! Redirecting to booking page...`);
         // Navigate to the provider's booking page after a short delay
         setTimeout(() => {
-          navigate(`/${providerUsername()}`);
+          navigate(toAppAddress(`/${providerUsername()}`));
         }, 2000);
       } else {
         throw new Error(data.error || 'Provider re-authentication failed');

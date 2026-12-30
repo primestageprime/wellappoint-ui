@@ -1,4 +1,6 @@
-import { createContext, useContext, JSX, createResource, Resource } from 'solid-js';
+import { createContext, useContext } from 'solid-js';
+import { type JSX } from '@solidjs/web';
+import { createResource, type Resource } from '../utils/resource';
 import { useParams } from '@solidjs/router';
 import { type BookingService } from '../types/service';
 import { apiFetch } from '../config/api';
@@ -46,9 +48,9 @@ export function ServicesProvider(props: { children: JSX.Element }) {
   };
 
   return (
-    <ServicesContext.Provider value={value}>
+    <ServicesContext value={value}>
       {props.children}
-    </ServicesContext.Provider>
+    </ServicesContext>
   );
 }
 

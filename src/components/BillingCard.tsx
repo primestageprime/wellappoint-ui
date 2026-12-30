@@ -1,4 +1,5 @@
-import { createResource, createSignal, Show } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
+import { createResource } from '../utils/resource';
 import { Card, SectionHeading, StandardButton } from './visual';
 import {
   type BillingPlan,
@@ -41,7 +42,7 @@ export function BillingCard() {
   };
 
   return (
-    <Show when={status.state === 'ready' && status() !== null}>
+    <Show when={!status.loading && !status.error && status() !== null}>
       <Card class="mb-6">
         <SectionHeading>Billing</SectionHeading>
         <Show when={returned === 'success'}>

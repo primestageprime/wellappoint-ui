@@ -1,4 +1,5 @@
-import { createResource, createSignal, For, Show } from 'solid-js';
+import { createSignal, For, Show } from 'solid-js';
+import { createResource } from '../utils/resource';
 import { useParams } from '@solidjs/router';
 import {
   cancelViaToken,
@@ -68,7 +69,7 @@ export function ManagePage() {
     setError(null);
     setBusy(true);
     try {
-      await cancelViaToken(token());
+      await cancelViaToken(token()!);
       setDoneMsg('Your appointment has been cancelled.');
       setView('done');
     } catch (e) {
@@ -84,7 +85,7 @@ export function ManagePage() {
     setError(null);
     setBusy(true);
     try {
-      await rescheduleViaToken(token(), formatStartForBackend(slot.startTime));
+      await rescheduleViaToken(token()!, formatStartForBackend(slot.startTime));
       setDoneMsg(`Your appointment has been moved to ${whenLabel(slot.startTime)}.`);
       setView('done');
       // Refresh the detail card from the backend (calendar = source of truth) so it shows the

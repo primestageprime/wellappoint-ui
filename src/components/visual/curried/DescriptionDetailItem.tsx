@@ -1,5 +1,5 @@
 import { DetailItem } from '../base/DetailItem';
-import { Info } from 'lucide-solid';
+import { Info } from '@lucide/solid';
 
 interface DescriptionDetailItemProps {
   value: string;

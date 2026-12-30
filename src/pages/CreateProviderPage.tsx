@@ -1,4 +1,5 @@
-import { createSignal, createEffect, onMount } from 'solid-js';
+import { toAppAddress } from '../utils/appAddress';
+import { createSignal, createEffect, onSettled } from 'solid-js';
 import { useNavigate, useSearchParams } from '@solidjs/router';
 import { HeadshotPicker } from '../components/HeadshotPicker';
 import {
@@ -69,37 +70,45 @@ export function CreateProviderPage() {
   const [hasSetDefaults, setHasSetDefaults] = createSignal(false);
 
   // Set default username, provider name, and email once when auth user is available
-  createEffect(() => {
-    const user = auth.user();
-    if (user && !hasSetDefaults()) {
-      setUsername(generateDefaultUsername());
-      setProviderName(getProviderName());
-      setEmail(getProviderEmail());
-      setHasSetDefaults(true);
-    }
-  });
+  createEffect(
+    () => auth.user(),
+    (user) => {
+      if (user && !hasSetDefaults()) {
+        setUsername(generateDefaultUsername());
+        setProviderName(getProviderName());
+        setEmail(getProviderEmail());
+        setHasSetDefaults(true);
+      }
+    },
+  );
 
   // Redirect to landing page if user already has a provider account
   const [guardChecked, setGuardChecked] = createSignal(false);
-  createEffect(async () => {
-    const user = auth.user();
-    if (!user?.email || guardChecked()) return;
-    setGuardChecked(true);
+  const redirectExistingProvider = async (userEmail: string) => {
     try {
-      const meResponse = await apiFetch(`/api/provider/me?email=${encodeURIComponent(user.email)}`, undefined, { auth: true });
+      const meResponse = await apiFetch(`/api/provider/me?email=${encodeURIComponent(userEmail)}`, undefined, { auth: true });
       if (meResponse.ok) {
         const meData = await meResponse.json();
         if (meData.exists) {
-          navigate('/', { replace: true });
+          navigate(toAppAddress('/'), { replace: true });
         }
       }
     } catch (err) {
       console.error('Failed to check provider status:', err);
     }
-  });
+  };
+  createEffect(
+    () => auth.user()?.email,
+    (userEmail) => {
+      if (!userEmail || guardChecked()) return;
+      setGuardChecked(true);
+      void redirectExistingProvider(userEmail);
+    },
+  );
 
   // Check for token key from OAuth callback on mount (Safari-compatible)
-  onMount(async () => {
+  onSettled(() => {
+    void (async () => {
     // Try to get token key from URL parameter first (works in all browsers including Safari)
     let tokenKey = searchParams.tokenKey;
 
@@ -134,7 +143,7 @@ export function CreateProviderPage() {
 
           // Clean up URL parameter if present
           if (searchParams.tokenKey) {
-            navigate('/admin/create-provider', { replace: true });
+            navigate(toAppAddress('/admin/create-provider'), { replace: true });
           }
         } else {
           setError(data.error || 'Failed to retrieve OAuth token');
@@ -143,6 +152,7 @@ export function CreateProviderPage() {
         setError(err instanceof Error ? err.message : 'Failed to retrieve OAuth token');
       }
     }
+    })();
   });
 
   const handleOAuthSetup = async () => {
@@ -383,10 +393,10 @@ export function CreateProviderPage() {
               showSkip
               onHeadshotChanged={() => {
                 setSuccess('Profile photo saved! Redirecting to admin page...');
-                setTimeout(() => navigate(`/admin/${createdUsername()}`), 1500);
+                setTimeout(() => navigate(toAppAddress(`/admin/${createdUsername()}`)), 1500);
               }}
               onSkip={() => {
-                navigate(`/admin/${createdUsername()}`);
+                navigate(toAppAddress(`/admin/${createdUsername()}`));
               }}
             />
           </SectionCard>

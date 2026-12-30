@@ -1,4 +1,4 @@
-import { createResource } from 'solid-js';
+import { createResource } from '../utils/resource';
 import { getUserAppointments } from '../services/appointmentService';
 import { taskMetrics } from '../utils/taskMetrics';
 

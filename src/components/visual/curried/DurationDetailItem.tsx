@@ -1,5 +1,5 @@
 import { DetailItem } from '../base/DetailItem';
-import { Clock } from 'lucide-solid';
+import { Clock } from '@lucide/solid';
 
 interface DurationDetailItemProps {
   value: string;

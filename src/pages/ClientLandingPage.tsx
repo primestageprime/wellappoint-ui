@@ -1,7 +1,9 @@
+import { toAppAddress } from '../utils/appAddress';
 // src/pages/ClientLandingPage.tsx
-import { Show, createResource } from "solid-js";
-import { A, useParams } from "@solidjs/router";
-import { MapPin } from "lucide-solid";
+import { Show } from 'solid-js';
+import { createResource } from '../utils/resource';
+import { useParams } from "@solidjs/router";
+import { MapPin } from "@lucide/solid";
 import { fetchProviderConfig } from "../services/providerConfigService";
 
 function Initials(props: { name: string }) {
@@ -70,7 +72,7 @@ export function ClientLandingPage() {
                 <img
                   src={provider().headshot}
                   alt={provider().name}
-                  referrerPolicy="no-referrer"
+                  referrerpolicy="no-referrer"
                   class="w-[100px] h-[100px] rounded-full object-cover border-2 border-[#8B6914]/20"
                 />
               </Show>
@@ -95,12 +97,12 @@ export function ClientLandingPage() {
             </div>
 
             {/* Book Button */}
-            <A
-              href={`/${params.username}/book`}
+            <a
+              href={toAppAddress(`/${params.username}/book`)}
               class="block w-full bg-[#8B6914] text-white py-4 rounded-[10px] text-[17px] font-semibold text-center no-underline hover:bg-[#6d5410] transition-colors"
             >
               Book an Appointment
-            </A>
+            </a>
           </div>
         )}
         </Show>

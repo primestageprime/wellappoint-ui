@@ -1,4 +1,6 @@
-import { createResource, createSignal, Show, onMount } from 'solid-js';
+import { toAppAddress } from '../utils/appAddress';
+import { createSignal, Show, onSettled } from 'solid-js';
+import { createResource } from '../utils/resource';
 import { useNavigate, useParams } from '@solidjs/router';
 import { useAuth } from '../auth/AuthProvider';
 import {
@@ -27,9 +29,9 @@ export function ProviderSettingsPage() {
   const [successMessage, setSuccessMessage] = createSignal<string | null>(null);
 
   // Check if user is authenticated
-  onMount(() => {
+  onSettled(() => {
     if (!auth.isAuthenticated()) {
-      navigate('/');
+      navigate(toAppAddress('/'));
     }
   });
 
@@ -56,7 +58,7 @@ export function ProviderSettingsPage() {
 
       // Redirect to providers list after a delay
       setTimeout(() => {
-        navigate('/admin/providers');
+        navigate(toAppAddress('/admin/providers'));
       }, 2000);
     } catch (error) {
       const errorMsg = error instanceof Error ? error.message : 'Failed to revoke access';
@@ -127,7 +129,7 @@ export function ProviderSettingsPage() {
 
       // Redirect to providers list after a delay
       setTimeout(() => {
-        navigate('/admin/providers');
+        navigate(toAppAddress('/admin/providers'));
       }, 2000);
     } catch (error) {
       const errorMsg = error instanceof Error ? error.message : 'Failed to delete account';
@@ -303,7 +305,7 @@ export function ProviderSettingsPage() {
         {/* Back to Admin */}
         <div class="text-center">
           <StandardButton
-            onClick={() => navigate(`/admin/${username()}`)}
+            onClick={() => navigate(toAppAddress(`/admin/${username()}`))}
             variant="outline"
           >
             Back to Admin Dashboard

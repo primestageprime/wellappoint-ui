@@ -1,4 +1,4 @@
-import { JSX } from 'solid-js';
+import { type JSX } from '@solidjs/web';
 import { WellAppointLogo } from '../icons';
 import { CenteredContent } from '../base';
 

@@ -1,4 +1,4 @@
-import { JSX } from 'solid-js';
+import { type JSX } from '@solidjs/web';
 import { CenteredContent } from '../base/CenteredContent';
 import { H3 } from '../base/H3';
 

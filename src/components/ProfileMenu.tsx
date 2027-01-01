@@ -14,9 +14,10 @@ export function ProfileMenu() {
   const location = useLocation();
   const navigate = useNavigate();
 
+  // Looked up again on each page, so someone who has just become a provider gets Settings without a reload.
   const [provider] = createResource(
-    () => auth.user()?.email,
-    async (email) => {
+    () => auth.user()?.email && ([auth.user()!.email!, location.pathname] as const),
+    async ([email]) => {
       const response = await apiFetch(`/api/provider/me?email=${encodeURIComponent(email)}`, undefined, { auth: true });
       if (!response.ok) throw new Error(`Provider lookup failed with status ${response.status}`);
       const data = await response.json();

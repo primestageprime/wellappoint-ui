@@ -369,21 +369,38 @@ h1.text-small {
   --sui-font-family: inherit;
 }
 
-/* A picked theme recolors the app through its own variables. */
-:root[data-themed] {
-  --background: var(--sui-bg-primary);
-  --foreground: var(--sui-text-primary);
-  --card: var(--sui-bg-secondary);
-  --card-foreground: var(--sui-text-primary);
-  --primary: var(--sui-accent);
-  --primary-foreground: var(--sui-on-accent);
-  --secondary: var(--sui-bg-elevated);
-  --secondary-foreground: var(--sui-text-primary);
-  --muted: var(--sui-bg-elevated);
-  --muted-foreground: var(--sui-text-secondary);
-  --border: var(--sui-border);
-  --input-background: var(--sui-bg-deep);
-  --ring: var(--sui-accent);
+/* A picked theme recolors the app through its own variables, and the colors the pages spell out.
+   Screen only: paper keeps the app's colors. */
+@media screen {
+  :root[data-themed] {
+    --background: var(--sui-bg-primary);
+    --foreground: var(--sui-text-primary);
+    --card: var(--sui-bg-secondary);
+    --card-foreground: var(--sui-text-primary);
+    --primary: var(--sui-accent);
+    --primary-foreground: var(--sui-on-accent);
+    --secondary: var(--sui-bg-elevated);
+    --secondary-foreground: var(--sui-text-primary);
+    --muted: var(--sui-bg-elevated);
+    --muted-foreground: var(--sui-text-secondary);
+    --border: var(--sui-border);
+    --input-background: var(--sui-bg-deep);
+    --ring: var(--sui-accent);
+  }
+  :root[data-themed] body { background-image: none; }
+  :root[data-themed] :is(.bg-white, .paper-background, .bg-gray-50, .hover\:bg-gray-50:hover) { background-color: var(--card); }
+  :root[data-themed] :is(.bg-\[\#faf8f3\], .bg-\[\#faf8f5\], .bg-\[\#f5f0e6\], .bg-\[\#f5f0e8\]) { background-color: var(--background); }
+  :root[data-themed] :is(.text-\[\#3d2e0a\], .text-gray-700, .text-gray-900) { color: var(--foreground); }
+  :root[data-themed] :is(.text-\[\#5a4510\], .text-gray-500, .text-gray-600) { color: var(--muted-foreground); }
+  :root[data-themed] :is(.text-\[\#8B6914\]) { color: var(--primary); }
+  /* Links and buttons with no color of their own get the browser's, which is made for a white page. */
+  :where(:root[data-themed]) a { color: var(--primary); }
+  :where(:root[data-themed]) button { color: var(--foreground); background-color: transparent; }
+  :root[data-themed] :is(.bg-\[\#8B6914\], .hover\:bg-\[\#6d5410\]:hover) { background-color: var(--primary); color: var(--primary-foreground); }
+  :root[data-themed] .bg-gray-100 { background-color: var(--muted); }
+  :root[data-themed] :is(input, select, textarea) { background-color: var(--input-background); color: var(--foreground); }
+  :root[data-themed] :is(.bg-amber-100, .bg-green-50, .bg-red-50) { color: #1f2937; }
 }
-:root[data-themed] body { background-image: none; }
-:root[data-themed] .bg-white { background-color: var(--card); }
+@media print {
+  :root[data-themed] body { background: #fff; color: #3d2914; }
+}

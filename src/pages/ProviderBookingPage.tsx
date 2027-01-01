@@ -73,7 +73,7 @@ export function ProviderBookingPage() {
               <Show when={isProviderAdmin()}>
                 <a
                   href={toAppAddress(`/admin/${providerUsername()}`)}
-                  class="text-primary hover:text-primary/80 px-2"
+                  class="text-primary hover:text-primary/80 px-4"
                 >
                   Admin
                 </a>

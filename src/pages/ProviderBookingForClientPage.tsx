@@ -73,7 +73,7 @@ export function ProviderBookingForClientPage() {
             <div class="flex items-center gap-2">
               <a
                 href={toAppAddress(`/admin/${providerUsername()}`)}
-                class="text-primary hover:text-primary/80 px-2"
+                class="text-primary hover:text-primary/80 px-4"
               >
                 Back to Admin
               </a>

@@ -157,6 +157,12 @@ export function ProviderSettingsPage() {
         </Show>
 
         <AccountBanner />
+        <Card class="mb-6">
+          <SectionHeading>Profile Photo</SectionHeading>
+          <a href={toAppAddress(`/admin/${username()}/headshot`)} class="text-primary underline text-sm">
+            Change the photo clients see on your booking page
+          </a>
+        </Card>
         <BillingCard />
 
         {/* Shown once billing is switched on: the only way a referral is attributed */}

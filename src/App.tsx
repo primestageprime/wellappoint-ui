@@ -9,6 +9,7 @@ import { CalendarProvider } from './stores/calendarStore';
 import { AdminProvider } from './stores/adminStore';
 import { APP_BASE } from './utils/appAddress';
 import { AdminAccountGate, BookingAccountGate } from './components/AccountGate';
+import { ProfileMenu } from './components/ProfileMenu';
 import { Footer } from './components/visual/base/Footer';
 import { LoginPage } from './pages/LoginPage';
 import { BookingPage } from './pages/BookingPage';
@@ -53,9 +54,12 @@ function LoginWrapper() {
 function RouteErrorLayout(props: RouteSectionProps) {
   const location = useLocation();
   return (
-    <Show when={location.pathname} keyed>
-      {(_pathname) => <AppErrorBoundary scope="this page">{props.children}</AppErrorBoundary>}
-    </Show>
+    <>
+      <ProfileMenu />
+      <Show when={location.pathname} keyed>
+        {(_pathname) => <AppErrorBoundary scope="this page">{props.children}</AppErrorBoundary>}
+      </Show>
+    </>
   );
 }
 

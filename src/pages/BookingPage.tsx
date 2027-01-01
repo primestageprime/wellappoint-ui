@@ -11,7 +11,6 @@ import { apiFetch } from '../config/api';
 import { 
   ProviderContent, 
   AppointmentsCard, 
-  LogoutButton, 
   H3, 
   PageFrame,
   HeaderCard,
@@ -88,10 +87,6 @@ export function BookingPage() {
   );
 
 
-
-  const handleLogout = async () => {
-    await auth.logout();
-  };
 
   const handleServiceSelect = (serviceName: string) => {
     setSelectedService(serviceName);
@@ -235,7 +230,7 @@ export function BookingPage() {
       <HeaderCard>
         <Split 
           left={<Avatar username={userName} />}
-          right={<LogoutButton onLogout={handleLogout}>Logout</LogoutButton>}
+          right={null}
         />
       </HeaderCard>
       

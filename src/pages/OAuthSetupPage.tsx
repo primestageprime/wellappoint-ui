@@ -6,14 +6,11 @@ import {
   Card,
   H3,
   Button,
-  CenteredContent,
-  LogoutButton
+  CenteredContent
 } from '../components/visual';
-import { useAuth } from '../auth/AuthProvider';
 import { getIdTokenRaw } from '../auth/authUtils';
 
 export function OAuthSetupPage() {
-  const auth = useAuth();
   const [isLoading, setIsLoading] = createSignal(false);
   const [refreshToken] = createSignal('');
   const [error, setError] = createSignal<string | null>(null);
@@ -76,10 +73,6 @@ export function OAuthSetupPage() {
     }
   };
 
-  const handleLogout = async () => {
-    await auth.logout();
-  };
-
   const copyToClipboard = async () => {
     try {
       await navigator.clipboard.writeText(refreshToken());
@@ -94,7 +87,6 @@ export function OAuthSetupPage() {
       <HeaderCard>
         <CenteredContent>
           <H3>OAuth Setup</H3>
-          <LogoutButton onLogout={handleLogout} />
         </CenteredContent>
       </HeaderCard>
 

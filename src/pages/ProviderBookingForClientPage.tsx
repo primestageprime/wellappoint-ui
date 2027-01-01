@@ -7,7 +7,6 @@ import {
   Content,
   Split,
   Avatar,
-  LogoutButton,
   Card,
 } from '../components/visual';
 import {
@@ -78,7 +77,6 @@ export function ProviderBookingForClientPage() {
               >
                 Back to Admin
               </a>
-              <LogoutButton onLogout={() => auth.logout()}>Logout</LogoutButton>
             </div>
           }
         />

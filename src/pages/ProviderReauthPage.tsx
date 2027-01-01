@@ -10,14 +10,11 @@ import {
   Button,
   Input,
   Label,
-  CenteredContent,
-  LogoutButton
+  CenteredContent
 } from '../components/visual';
-import { useAuth } from '../auth/AuthProvider';
 import { getIdTokenRaw } from '../auth/authUtils';
 
 export function ProviderReauthPage() {
-  const auth = useAuth();
   const params = useParams();
   const navigate = useNavigate();
   
@@ -172,10 +169,6 @@ export function ProviderReauthPage() {
   };
 
 
-  const handleLogout = async () => {
-    await auth.logout();
-  };
-
   const copyToClipboard = async () => {
     try {
       await navigator.clipboard.writeText(refreshToken());
@@ -190,7 +183,6 @@ export function ProviderReauthPage() {
       <HeaderCard>
         <CenteredContent>
           <H3>Provider Re-authentication</H3>
-          <LogoutButton onLogout={handleLogout} />
         </CenteredContent>
       </HeaderCard>
 

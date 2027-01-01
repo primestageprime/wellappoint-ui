@@ -347,3 +347,43 @@ h1.text-small {
   .lg\:block { display: block; }
   .lg\:hidden { display: none; }
 }
+
+/* The profile menu sits in the page's top right corner. */
+.profile-menu { position: absolute; top: 8px; right: 8px; z-index: 40; }
+
+/* The shared menu's colors while no theme is picked: the app's own. */
+:root {
+  --sui-bg-primary: var(--background);
+  --sui-bg-secondary: var(--card);
+  --sui-bg-elevated: var(--card);
+  --sui-bg-deep: var(--card);
+  --sui-text-primary: var(--foreground);
+  --sui-text-secondary: var(--muted-foreground);
+  --sui-text-muted: var(--muted-foreground);
+  --sui-accent: var(--primary);
+  --sui-accent-dim: var(--primary);
+  --sui-accent-rgb: 139, 105, 20;
+  --sui-on-accent: var(--primary-foreground);
+  --sui-border: var(--border);
+  --sui-border-bright: var(--primary);
+  --sui-font-family: inherit;
+}
+
+/* A picked theme recolors the app through its own variables. */
+:root[data-themed] {
+  --background: var(--sui-bg-primary);
+  --foreground: var(--sui-text-primary);
+  --card: var(--sui-bg-secondary);
+  --card-foreground: var(--sui-text-primary);
+  --primary: var(--sui-accent);
+  --primary-foreground: var(--sui-on-accent);
+  --secondary: var(--sui-bg-elevated);
+  --secondary-foreground: var(--sui-text-primary);
+  --muted: var(--sui-bg-elevated);
+  --muted-foreground: var(--sui-text-secondary);
+  --border: var(--sui-border);
+  --input-background: var(--sui-bg-deep);
+  --ring: var(--sui-accent);
+}
+:root[data-themed] body { background-image: none; }
+:root[data-themed] .bg-white { background-color: var(--card); }

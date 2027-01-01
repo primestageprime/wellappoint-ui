@@ -13,9 +13,13 @@
   },
   "dependencies": {
     "@auth0/auth0-spa-js": "^2.3.0",
+    "@kobalte/core": "~2.1.2",
     "@lucide/solid": "^1.96.0",
+    "@primestageprime/solid-ui-components": "file:vendor/solid-ui-components-0.315.0-solid2.759-470fc4cd.tgz",
     "@solidjs/router": "^2.0.1",
+    "@solidjs/signals": "2.0.6",
     "@solidjs/web": "^2.0.6",
+    "d3-scale": "^4.0.0",
     "qrcode-svg": "^1.1.0",
     "solid-js": "^2.0.6"
   },

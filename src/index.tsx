@@ -1,10 +1,13 @@
 import { render } from '@solidjs/web';
+// Before the app's own CSS, so the app's rules win until a theme is picked.
+import '@primestageprime/solid-ui-components/index.css';
 import App from './App';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import './index.css';
 import { showsMarketing, toAppAddress } from './utils/appAddress';
 import { MarketingPage } from './marketing/MarketingPage';
 import { rememberReferrer } from './services/accountService';
+import { restoreTheme } from './lib/theme';
 
 const root = document.getElementById('root');
 
@@ -18,6 +21,8 @@ const marketing = showsMarketing(window.location.pathname, window.location.searc
 
 // A referral link's ?ref= must survive the sign-in redirects that follow.
 rememberReferrer(window.location.search);
+
+if (!marketing) restoreTheme();
 
 // Before anything in the app reads the address: old links arrive without /app.
 if (!marketing) {

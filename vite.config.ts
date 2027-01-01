@@ -2,7 +2,8 @@ import { defineConfig } from 'vite';
 import solid from '@solidjs/vite-plugin';
 
 export default defineConfig({
-  plugins: [solid()],
+  // The component library is built without wrapped conditionals.
+  plugins: [solid({ solid: { wrapConditionals: false } })],
   server: {
     port: 8484,
     strictPort: true,
